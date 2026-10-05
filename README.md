@@ -49,7 +49,7 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-01: Show the products
+#### Beispiel: Show the products
 
 **As a** customer, **I want** to see a list of all available products with their price, **so that** I can decide what to order.
 
@@ -63,74 +63,123 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-02: Maintain the products in a file
+#### US-01: View products
 
-**As an** owner, **I want** to see all the products in a list , **so that** I can update the products and the price displayed for the user.
+**As a** customer, **I want** to see all available products with their names, prices and availability, **so that** I can decide what I want to buy.
 
 **Acceptance criteria**
 
+- All products are displayed with name and price.
+- Each product can be clearly identified (e.g. by a number or its name).
+- Products that are out of stock are marked as unavailable.
 
 ---
 
-#### US-03: Maintain the stock of the products
+#### US-02: Select product and add it to the cart
 
-**As a** owner, **I want** to I want to restock products, **so that** ustomers can keep ordering them and that I have an overview of the stock.
+**As a** customer, **I want** to select a product, enter a quantity and add it to my cart, **so that** I can prepare my order.
 
 **Acceptance criteria**
 
+- The customer can select an available product; an invalid selection is rejected with an appropriate message.
+- The quantity must be greater than zero; an invalid quantity is rejected.
+- If the requested quantity (including items already in the cart) is higher than the available stock, an error message is shown and the cart remains unchanged.
+- A valid product and quantity are added to the cart.
+- The customer can add further products afterwards.
 
 ---
 
-#### US-04: Reject invalid input
+#### US-03: View cart and total price
 
-**As a** staff member, **I want** the application to reject invalid input with a clear message and let me try again, **so that** a typing mistake does not crash the program or create a wrong order.
+**As a** customer, **I want** to view my shopping cart and the total price, **so that** I can review my order before paying.
 
 **Acceptance criteria**
 
+- All products in the cart are displayed with quantity and price.
+- An empty cart is indicated to the customer.
+- The total is calculated from price × quantity of all cart items.
+- The total is displayed in CHF with two decimal places.
 
 ---
 
-#### US-05: See the running subtotal
+#### US-04: Pay for order
 
-**As a** customer, **I want** to see the current subtotal after each pizza is added, **so that** I can keep track of my spending while ordering.
+**As a** customer, **I want** to pay for the items in my cart, **so that** my order is completed.
 
 **Acceptance criteria**
 
+- The customer can start the payment from the cart; an empty cart cannot be paid.
+- The total amount is shown and the customer must confirm the payment (e.g. "yes/no").
+- Before the order is completed, the stock is checked again; if a product is no longer available in the requested quantity, the payment is rejected with an error message.
+- After successful payment, the order is saved and the cart is emptied.
 
 ---
 
-#### US-06: Apply discounts automatically
+#### US-05: Receive invoice
 
-**As an** owner, **I want** the pizzeria's discounts to be applied automatically, **so that** every customer receives the same discounts and staff do not make calculation mistakes.
+**As a** customer, **I want** to receive an invoice after my payment, **so that** I have proof of what I bought and paid.
 
 **Acceptance criteria**
 
+- An invoice is displayed automatically after a successful payment.
+- The invoice lists all purchased products with quantity, unit price and line total.
+- The invoice shows the total amount in CHF with two decimal places.
+- The invoice contains a unique invoice number (and optionally the date).
 
 ---
 
-#### US-07: See an order summary
+#### US-06: Manage products
 
-**As a** customer, **I want** to see a summary of my complete order before the invoice is created, **so that** I can check that everything is correct.
+**As an** owner, **I want** to add, edit the price of and remove products, **so that** the product range is always up to date.
 
 **Acceptance criteria**
 
+- The owner can add a new product with a name, a price and an initial stock; invalid input (e.g. empty name, price ≤ 0) is rejected.
+- The owner can select an existing product and change its price; the new price must be greater than zero.
+- The owner can select an existing product and remove it; the product is no longer displayed to customers.
+- An invalid selection does not change or remove any other product.
+- Changes are immediately visible in the product list.
 
 ---
 
-#### US-08: Save the invoice as a file
+#### US-07: Manage stock levels
 
-**As an** owner, **I want** each completed order to be saved as a numbered invoice file, **so that** I have a permanent record of all sales.
+**As an** owner, **I want** to see the current stock of all products and adjust it when new goods arrive, **so that** I know what is running low and customers can order products again.
 
 **Acceptance criteria**
+
+- All products are displayed with their current stock; products with zero stock are clearly marked.
+- The owner can select an existing product and enter the delivered quantity.
+- The quantity must be greater than zero; an invalid quantity is rejected.
+- The delivered quantity is added to the current stock.
+- The displayed stock always reflects the latest orders and restocks.
 
 ---
 
-#### US-09: Exit the application
+#### US-08: Reduce stock automatically
 
-**As a** staff member, **I want** to close the application via the main menu, **so that** I can end my shift in a controlled way.
+**As an** owner, **I want** the stock to be reduced automatically with every completed order, **so that** the inventory is always correct without manual work.
 
 **Acceptance criteria**
 
+- After a successful payment, the stock of each ordered product is reduced by the ordered quantity.
+- The stock is never reduced below zero.
+- The stock is not changed if the payment is cancelled or rejected.
+- The new stock is immediately visible to customers and the owner.
+
+---
+
+#### US-09: Keep a sales record
+
+**As an** owner, **I want** each completed order to be saved as a numbered invoice file and to see all orders with their totals, **so that** I have a permanent record of all sales.
+
+**Acceptance criteria**
+
+- After each successful payment, the order is saved as an invoice file with a unique, consecutive invoice number (e.g. `invoice_0001.txt`).
+- The file contains the ordered products with quantity, unit price, line total and the order total in CHF.
+- The owner can view a list of all completed orders with invoice number and total.
+- The owner can see the total revenue of all orders.
+- Cancelled or rejected payments are not saved as orders.
 
 ---
 
