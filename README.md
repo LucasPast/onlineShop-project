@@ -134,11 +134,18 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 **Acceptance criteria**
 
-- The owner can add a new product with a name, a price and an initial stock; invalid input (e.g. empty name, price ≤ 0) is rejected.
-- The owner can select an existing product and change its price; the new price must be greater than zero.
-- The owner can select an existing product and remove it; the product is no longer displayed to customers.
-- An invalid selection does not change or remove any other product.
-- Changes are immediately visible in the product list.
+- In the owner menu, the owner can choose "Manage products". The owner can add a product by entering a name, a price and an initial stock.
+- A new product is added at the end of the product list and gets the next number (highest number used so far + 1).
+  The numbers of existing products never change, and the number of a removed product is not used again.
+- The name must not be empty; the price must be a number greater than `0`; the initial stock must be a whole number of “0” or more.
+  Otherwise, the message “Name must not be empty.”, “Price must be a number greater than 0.” or “Stock must be a whole number of 0 or more.”
+  is shown and nothing is changed.
+- The owner can change the name, price and stock of an existing product by selecting its number. The same input rules as for adding apply.
+- The owner can remove an existing product by selecting its number; it is no longer shown in the customer view.
+- If the selected product number does not exist or is not a number (e.g., “abc”), the message “Invalid selection.” is shown and nothing is changed.
+- Orders that were already completed (invoices, sales record) are not changed when a product is removed or its price is changed.
+- Products and stock levels are saved to a file (e.g., “products.json”) after every change and loaded when the program starts.
+  If no file exists yet, the program starts with five predefined sample products. 
 
 ---
 
@@ -148,12 +155,17 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 **Acceptance criteria**
 
-- All products are displayed with their current stock; products with zero stock are clearly marked.
-- The owner can select an existing product and enter the delivered quantity.
-- The quantity must be greater than zero; an invalid quantity is rejected.
-- The delivered quantity is added to the current stock.
-- The displayed stock always reflects the latest orders and restocks.
-
+- In the owner menu, the owner can choose "Stock levels". The stock list shows every product on its own line in the format <No>. <Name> <Stock>.
+  If there are no products, the message “No products available.” is shown.
+- Products with a stock of “0” are marked with “OUT OF STOCK” at the end of the line.
+- The owner can restock a product by selecting its number and entering the delivered quantity. The quantity is added to the current stock.
+- Given the owner enters the quantity "0”, “-3” or “abc”, when a product is restocked, then the message
+  “Quantity must be a whole number greater than 0.” is shown and the stock stays unchanged.
+- Given the owner selects a product number that does not exist, when a product is restocked, then the message “Invalid selection.”
+  is shown and no stock is changed.
+- Given a product has a stock of ”0”, when the owner restocks it with “5”,
+  then the marking “OUT OF STOCK” disappears and customers can order it again. 
+  
 ---
 
 #### US-08: Reduce stock automatically
@@ -162,10 +174,14 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 **Acceptance criteria**
 
-- After a successful payment, the stock of each ordered product is reduced by the ordered quantity.
-- The stock is never reduced below zero.
-- The stock is not changed if the payment is cancelled or rejected.
-- The new stock is immediately visible to customers and the owner.
+- Given the cart contains 3 x Product X and the stock of Product X is “10”, when the payment is successful (US-04),
+  then the stock of Product X is “7”.
+- If the cart contains several products, the stock of each product is reduced by its own ordered quantity.
+- The stock is reduced exactly once per order, only after the payment was successful.
+- Given the customer cancels the payment, when they return to the menu, then the stock of all products is unchanged and the cart is kept.
+- Given the stock of a product is lower than the ordered quantity (e.g., stock “2”, ordered “3”), when the customer confirms the payment,
+  then the message “Not enough stock for <Name>.” is shown, the order is not completed and no stock is changed.
+- After a successful order, the new stock is shown immediately in the owner's stock list and saved (US-06). 
 
 ---
 
