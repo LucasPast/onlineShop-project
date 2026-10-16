@@ -16,7 +16,7 @@
 | **Customer** | Orders the products, checks what's in his shopping cart, and receives a receipt for the amount paid. |
 | **Owner** | Runs the Shop, maintains the Productlist, and keeps records of all sales. |
 
-### 📖 User Stories
+## 📖 User Stories
 
 #### US-01: View products
 
@@ -165,6 +165,7 @@
 - Cancelled or rejected payments (US-04, US-08) do not appear in the overview and are not counted in the total revenue.
 - The owner can open a single invoice by entering its invoice number. The invoice is shown exactly as it was displayed to the customer (US-05). If the number does not exist or the input is invalid (e.g., `abc`), the message "Invalid selection." is shown.
 - After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to a file (e.g., `sales.json`). The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
+
 ---
 
 **Use cases:**
@@ -173,11 +174,98 @@
 - Show Current Order and Total
 - Print Invoice (to `invoice_xxx.txt`)
 
----
+## 🧭 Program Flow (Main Decision & Control Flow)
 
-## 1. Interactive App (Console Input)
+Every menu runs in a loop (`while True`) until "Back" or "Exit" is chosen.
+For an invalid input, a message is shown and the same menu is displayed again.
 
----
+### Main flow
+
+```text
+START
+ └─ Load products and sales from files              (storage.py)
+     └─ MAIN MENU (loop)
+         ├─ "Customer" → customer menu
+         ├─ "Owner"    → owner menu
+         ├─ "Exit"     → end program
+         └─ otherwise  → "Invalid choice." → main menu
+```
+
+### Customer menu (US-01 to US-05)
+
+```text
+CUSTOMER MENU (loop)
+ ├─ "Show products" → display products                     (US-01)
+ ├─ "Add to cart"   → check product number + quantity
+ │                    ├─ invalid / out of stock / not enough stock
+ │                    │    → message, cart stays unchanged
+ │                    └─ valid → add to cart               (US-02)
+ ├─ "View cart"     → cart empty?
+ │                    ├─ yes → "Your cart is empty."
+ │                    └─ no  → items, subtotal, shipping, total (US-03)
+ │                             → remove one product or empty the cart
+ ├─ "Pay"           → see payment flow                     (US-04)
+ ├─ "Back"          → return to main menu
+ └─ otherwise       → "Invalid choice." → customer menu
+```
+
+### Payment flow (US-04, US-05, US-08, US-09)
+
+```text
+PAY
+ ├─ Cart empty?                  → "Your cart is empty." → back to customer menu
+ ├─ Show subtotal, shipping, total
+ ├─ Confirm payment?
+ │    ├─ no                     → nothing changes → back to customer menu
+ │    └─ yes
+ ├─ Check stock again for ALL products
+ │    ├─ not enough / removed   → error message, nothing changes → back
+ │    └─ everything ok
+ ├─ 1. Reduce stock                                        (US-08)
+ ├─ 2. Create and show invoice                             (US-05)
+ ├─ 3. Save order to sales.json                            (US-09)
+ ├─ 4. Empty cart
+ └─ Press Enter → back to customer menu
+```
+
+### Owner menu (US-06 to US-09)
+
+```text
+OWNER MENU (loop)
+ ├─ "Manage products" → add / edit / remove                (US-06)
+ │                      → save products.json after every change
+ ├─ "Stock levels"    → show stock, restock a product      (US-07)
+ ├─ "Sales overview"  → list, count, revenue, open invoice (US-09)
+ ├─ "Back"            → return to main menu
+ └─ otherwise         → "Invalid choice." → owner menu
+```
+
+### 🌳 Function Tree
+
+```text
+main()
+├── load_products() / load_sales()                  # storage.py
+└── main_menu()
+    ├── customer_menu()
+    │   ├── show_products()                         # US-01
+    │   ├── add_to_cart()                           # US-02
+    │   ├── view_cart()                             # US-03
+    │   │   └── calculate_totals()                  # subtotal, shipping, total
+    │   └── pay()                                   # US-04
+    │       ├── check_stock()
+    │       ├── reduce_stock()                      # US-08
+    │       ├── create_invoice() / show_invoice()   # US-05
+    │       └── save_sale()                         # US-09
+    └── owner_menu()
+        ├── manage_products()                       # US-06
+        ├── show_stock() / restock_product()        # US-07
+        └── show_sales_overview()                   # US-09
+```
+
+## ✅ Project Requirements
+
+### 1. Interactive App (Console Input)
+
 The application interacts with the customer via the console. Customers can:
 - View the products
 - Select products and quantity
@@ -190,28 +278,6 @@ The application interacts with the owner via the console. Owner can:
 - Change the quantity
 - See the current stock level
 - See an overview of all orders
-
-### 🌳 Function-Tree
-
-```text
-main()
-├── load_products() / load_sales()                  # storage.py
-└── main_menu()
-    ├── customer_menu()
-    │   ├── show_products()                         # US-01
-    │   ├── add_to_cart()                           # US-02
-    │   ├── view_cart()                             # US-03
-    │   │   └── calculate_totals()                  # Subtotal, Versand, Total
-    │   └── pay()                                   # US-04
-    │       ├── check_stock()
-    │       ├── reduce_stock()                      # US-08
-    │       ├── create_invoice() / show_invoice()   # US-05
-    │       └── save_sale()                         # US-09
-    └── owner_menu()
-        ├── manage_products()                       # US-06
-        ├── show_stock() / restock_product()        # US-07
-        └── show_sales_overview()                   # US-09
-```
 
 ---
 
@@ -293,28 +359,24 @@ The application reads and writes data using files:
 		```
 		- The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
 
----
-
 ## ⚙️ Implementation
-
----
 
 ### Technology
 - Python 3.x
 - Environment: GitHub Codespaces
 - No external libraries
 
-### 🗂️ Repository structure
+### 🗂️ Repository Structure
 
 ```text
 Onlineshop/
-├── main.py          # Start, Hauptmenü, Kundenmenü, Besitzermenü (Ablaufsteuerung)
-├── storage.py       # Dateien lesen/schreiben (products.json, sales.json)
-├── products.py      # Produkte anzeigen, verwalten, Lager (US-01, 06, 07)
-├── cart.py          # Warenkorb und Preisberechnung (US-02, 03)
-├── orders.py        # Bezahlen, Rechnung, Verkaufsübersicht (US-04, 05, 08, 09)
-├── products.json    # Produkte und Lagerbestand (wird automatisch erstellt)
-├── sales.json       # abgeschlossene Bestellungen (wird automatisch erstellt)
+├── main.py          # start, main menu, customer menu, owner menu (control flow)
+├── storage.py       # read/write files (products.json, sales.json)
+├── products.py      # show, manage products and stock (US-01, 06, 07)
+├── cart.py          # cart and price calculation (US-02, 03)
+├── orders.py        # payment, invoice, sales overview (US-04, 05, 08, 09)
+├── products.json    # products and stock levels (created automatically)
+├── sales.json       # completed orders (created automatically)
 └── README.md
 ```
 
