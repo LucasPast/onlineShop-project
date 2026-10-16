@@ -3,71 +3,26 @@
 ## 📝 Analysis
 
 **Problem**
-> 🚧 Describe the real-world problem your application solves. (Not HOW, but WHAT)
 
-💡 Example: In a small local pizzeria, the staff writes orders and calculates totals by hand. This causes mistakes and inconsistent orders or discounts.
 
 **Scenario**
-> 🚧 Describe when and how a user will use your application
 
-💡 Example: PizzaRP solves the part of the problem where orders and totals are created by letting a user select items from a menu and automatically generating a correct invoice.
+
 
 ### 👤 User Roles
 
-> 🚧 Identify *who* uses your application before writing stories. Writing every story for a generic "user" hides the fact that different people need different things (M. Cohn, *User Stories Applied*, ch. 3 "User Role Modeling"). Name your roles and use them consistently in your stories.
-
 | Role | Description |
 |------|-------------|
-| **Customer** | Orders pizzas and wants to know what they have ordered and how much they need to pay. |
-| **Staff member** | Takes orders at the counter and enters them into the console application. |
-| **Owner** | Runs the pizzeria, maintains the menu, and keeps records of all sales. |
+| **Customer** | Orders the products, checks what's in his shopping cart, and receives a receipt for the amount paid. |
+| **Owner** | Runs the Shop, maintains the Productlist, and keeps records of all sales. |
 
 ### 📖 User Stories
 
-> 🚧 **How to write a good user story**
->
-> - Use the scheme **"As a *&lt;role&gt;*, I want *&lt;capability&gt;*, so that *&lt;benefit&gt;*."**
->   The benefit ("so that …") explains *why* the story is valuable. If you cannot name a benefit, question whether the story is needed.
-> - A story consists of three parts, the "three Cs": the **Card** (the short sentence), the **Conversation** (the details discussed within the team), and the **Confirmation** (the acceptance criteria, which show when the story is done).
-> - Check each story against **INVEST**: **I**ndependent, **N**egotiable, **V**aluable, **E**stimable, **S**mall, **T**estable.
-> - **Acceptance criteria** must be *specific* and *testable*. Use concrete values (e.g., "CHF 25.00", "two decimal places") and avoid vague words such as "fast", "easy", "correct", or "user-friendly". A good criterion can be turned directly into a test case with an input and an expected output.
-> - Write acceptance criteria either as a **checklist** of observable rules or in the **Given–When–Then** structure:
->   *Given* a starting situation, *when* an action happens, *then* a specific, observable result occurs.
-> - Include at least one criterion for the **normal case** and one for an **edge case or invalid input** (e.g., a quantity of 0, an empty order, a missing file).
->
-> 💡 The stories below are examples for PizzaRP. Replace them with the stories of your own project.
+#### US-01: View products
 
-All prices are in Swiss francs (CHF). The examples use the following menu from `menu.txt`:
-
-| No. | Pizza | Size | Unit price |
-|-----|-------|------|-----------:|
-| 1 | Margherita | Medium | CHF 12.50 |
-| 2 | Salami | Large | CHF 15.00 |
-| 3 | Funghi | Small | CHF 9.00 |
-| 4 | Hawaii | Medium | CHF 14.00 |
-| 5 | Diavola | Large | CHF 17.50 |
-
----
-
-#### Beispiel: Show the products
-
-**As a** customer, **I want** to see a list of all available products with their price, **so that** I can decide what to order.
+**As a** customer, **I want** to see all products with their number, name, price and availability, so that I can decide what I want to buy.
 
 **Acceptance criteria**
-- The menu is displayed when the staff member selects option `1` ("Show menu") in the main menu.
-- The menu is also displayed automatically before a new order is started (option `2`).
-- Each pizza is shown on its own line in the format `<No>. <Name> (<Size>) - CHF <Price>`, e.g., `1. Margherita (Medium) - CHF 12.50`.
-- The numbering starts at `1` and follows the order of the lines in `menu.txt`.
-- All prices are displayed with exactly two decimal places.
-- *Given* `menu.txt` contains the five pizzas listed above, *when* the menu is displayed, *then* exactly five numbered lines are shown, from `1. Margherita (Medium) - CHF 12.50` to `5. Diavola (Large) - CHF 17.50`.
-
----
-
-## US-01: View products
-
-As a customer, I want to see all products with their number, name, price and availability, so that I can decide what I want to buy.
-
-### Acceptance criteria
 
 - When the program starts, the main menu offers "Customer", "Owner" and "Exit". "Exit" ends the program. The customer menu offers "Show products", "Add to cart", "View cart", "Pay" and "Back".
 - When the customer chooses "Show products" in the customer menu, all products are displayed, each on its own line in the format `<No>. <Name> CHF <Price>`, e.g., `1. Coffee beans CHF 12.50`. Prices are shown in CHF with exactly two decimal places and already include 8.1% VAT.
@@ -77,6 +32,7 @@ As a customer, I want to see all products with their number, name, price and ava
 - If there are no products, the message "No products available." is shown.
 - Viewing the products does not change the cart or the stock.
 - After the list is shown, the customer can select a product (US-02) or return to the customer menu.
+
 ---
 
 #### US-02: Select product and add it to the cart
@@ -118,11 +74,12 @@ As a customer, I want to see all products with their number, name, price and ava
 - After successful payment, the order is saved and the cart is emptied.
 
 ---
-## US-05: Receive invoice
 
-As a customer, I want to receive an invoice after my payment, so that I have proof of what I bought and paid.
+#### US-05: Receive invoice
 
-### Acceptance criteria
+**As a** customer, **I want** to receive an invoice after my payment, so that I have proof of what I bought and paid.
+
+**Acceptance criteria**
 
 - The invoice is displayed automatically right after a successful payment (US-04).
 - If the payment is cancelled or rejected because of insufficient stock (US-04, US-08), no invoice is displayed.
@@ -134,6 +91,7 @@ As a customer, I want to receive an invoice after my payment, so that I have pro
 - Given the cart contains 2 x Product A at CHF 12.50 and 1 x Product B at CHF 20.00, when the payment is successful, then the invoice shows the line totals CHF 25.00 and CHF 20.00, the subtotal CHF 45.00, shipping CHF 7.90 and the final total CHF 52.90.
 - The invoice always shows the prices at the time of purchase. Later price changes or removed products (US-06) do not change it.
 - After the invoice is shown, the customer can return to the main menu by pressing Enter. The cart is then empty.
+
 ---
 
 #### US-06: Manage products
@@ -142,17 +100,17 @@ As a customer, I want to receive an invoice after my payment, so that I have pro
 
 **Acceptance criteria**
 
-- In the owner menu, the owner can choose "Manage products". The owner can add a product by entering a name, a price and an initial stock.
+- In the owner menu, the owner can choose `Manage products`. The owner can add a product by entering a name, a price and an initial stock.
 - A new product is added at the end of the product list and gets the next number (highest number used so far + 1).
   The numbers of existing products never change, and the number of a removed product is not used again.
-- The name must not be empty; the price must be a number greater than `0`; the initial stock must be a whole number of “0” or more.
-  Otherwise, the message “Name must not be empty.”, “Price must be a number greater than 0.” or “Stock must be a whole number of 0 or more.”
+- The name must not be empty; the price must be a number greater than `0`; the initial stock must be a whole number of `0` or more.
+  Otherwise, the message `Name must not be empty.`, `Price must be a number greater than 0.` or `Stock must be a whole number of 0 or more.`
   is shown and nothing is changed.
 - The owner can change the name, price and stock of an existing product by selecting its number. The same input rules as for adding apply.
 - The owner can remove an existing product by selecting its number; it is no longer shown in the customer view.
-- If the selected product number does not exist or is not a number (e.g., “abc”), the message “Invalid selection.” is shown and nothing is changed.
+- If the selected product number does not exist or is not a number (e.g., `abc`), the message `Invalid selection.` is shown and nothing is changed.
 - Orders that were already completed (invoices, sales record) are not changed when a product is removed or its price is changed.
-- Products and stock levels are saved to a file (e.g., “products.json”) after every change and loaded when the program starts.
+- Products and stock levels are saved to a file (e.g., `products.json`) after every change and loaded when the program starts.
   If no file exists yet, the program starts with five predefined sample products. 
 
 ---
@@ -163,16 +121,16 @@ As a customer, I want to receive an invoice after my payment, so that I have pro
 
 **Acceptance criteria**
 
-- In the owner menu, the owner can choose "Stock levels". The stock list shows every product on its own line in the format <No>. <Name> <Stock>.
-  If there are no products, the message “No products available.” is shown.
-- Products with a stock of “0” are marked with “OUT OF STOCK” at the end of the line.
+- In the owner menu, the owner can choose `Stock levels`. The stock list shows every product on its own line in the format <No>. <Name> <Stock>.
+  If there are no products, the message `No products available.` is shown.
+- Products with a stock of `0` are marked with `OUT OF STOCK` at the end of the line.
 - The owner can restock a product by selecting its number and entering the delivered quantity. The quantity is added to the current stock.
-- Given the owner enters the quantity "0”, “-3” or “abc”, when a product is restocked, then the message
-  “Quantity must be a whole number greater than 0.” is shown and the stock stays unchanged.
-- Given the owner selects a product number that does not exist, when a product is restocked, then the message “Invalid selection.”
+- Given the owner enters the quantity `0`, `-3` or `abc`, when a product is restocked, then the message
+  `Quantity must be a whole number greater than 0.` is shown and the stock stays unchanged.
+- Given the owner selects a product number that does not exist, when a product is restocked, then the message `Invalid selection.`
   is shown and no stock is changed.
-- Given a product has a stock of ”0”, when the owner restocks it with “5”,
-  then the marking “OUT OF STOCK” disappears and customers can order it again. 
+- Given a product has a stock of `0`, when the owner restocks it with `5`,
+  then the marking `OUT OF STOCK` disappears and customers can order it again. 
   
 ---
 
@@ -182,21 +140,22 @@ As a customer, I want to receive an invoice after my payment, so that I have pro
 
 **Acceptance criteria**
 
-- Given the cart contains 3 x Product X and the stock of Product X is “10”, when the payment is successful (US-04),
-  then the stock of Product X is “7”.
+- Given the cart contains `3 x Product X` and the stock of `Product X` is `10`, when the payment is successful (US-04),
+  then the stock of Product X is `7`.
 - If the cart contains several products, the stock of each product is reduced by its own ordered quantity.
 - The stock is reduced exactly once per order, only after the payment was successful.
 - Given the customer cancels the payment, when they return to the menu, then the stock of all products is unchanged and the cart is kept.
-- Given the stock of a product is lower than the ordered quantity (e.g., stock “2”, ordered “3”), when the customer confirms the payment,
-  then the message “Not enough stock for <Name>.” is shown, the order is not completed and no stock is changed.
+- Given the stock of a product is lower than the ordered quantity (e.g., stock `2`, ordered `3`), when the customer confirms the payment,
+  then the message `Not enough stock for <Name>.` is shown, the order is not completed and no stock is changed.
 - After a successful order, the new stock is shown immediately in the owner's stock list and saved (US-06). 
 
 ---
-## US-09: Sales overview
 
-As an owner, I want to see all completed orders with their totals in the console, so that I have a clear overview of all sales.
+#### US-09: Sales overview
 
-### Acceptance criteria
+**As an** owner, **I want** to see all completed orders with their totals in the console, so that I have a clear overview of all sales.
+
+**Acceptance criteria**
 
 - In the owner menu, the owner can choose "Sales overview".
 - All completed orders are listed in ascending order of invoice number, each on its own line in the format `<Invoice No.> <Date> CHF <Total>`, e.g., `0001 11.10.2026 CHF 52.90`.
@@ -208,7 +167,6 @@ As an owner, I want to see all completed orders with their totals in the console
 - After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to a file (e.g., `sales.json`). The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
 ---
 
-
 **Use cases:**
 - Show Menu (from `menu.txt`)
 - Create Order (choose pizzas)
@@ -217,28 +175,45 @@ As an owner, I want to see all completed orders with their totals in the console
 
 ---
 
-## ✅ Project Requirements
-
-Each app must meet the following three criteria in order to be accepted (see also the official project guidelines PDF on Moodle):
-
-1. Interactive app (console input)
-2. Data validation (input checking)
-3. File processing (read/write)
+## 1. Interactive App (Console Input)
 
 ---
-
-### 1. Interactive App (Console Input)
-
-> 🚧 In this section, document how your project fulfills each criterion.  
----
-The application interacts with the user via the console. Users can:
-- View the pizza menu
-- Select pizzas and quantities
-- See the running total
+The application interacts with the customer via the console. Customers can:
+- View the products
+- Select products and quantity
+- See the running total in the shopping cart
+- Pay for the products in the shopping cart
 - Receive an invoice generated as a file
 
----
+The application interacts with the owner via the console. Owner can:
+- Add and remove products
+- Change the quantity
+- See the current stock level
+- See an overview of all orders
 
+### 🌳 Function-Tree
+
+```text
+main()
+├── load_products() / load_sales()                  # storage.py
+└── main_menu()
+    ├── customer_menu()
+    │   ├── show_products()                         # US-01
+    │   ├── add_to_cart()                           # US-02
+    │   ├── view_cart()                             # US-03
+    │   │   └── calculate_totals()                  # Subtotal, Versand, Total
+    │   └── pay()                                   # US-04
+    │       ├── check_stock()
+    │       ├── reduce_stock()                      # US-08
+    │       ├── create_invoice() / show_invoice()   # US-05
+    │       └── save_sale()                         # US-09
+    └── owner_menu()
+        ├── manage_products()                       # US-06
+        ├── show_stock() / restock_product()        # US-07
+        └── show_sales_overview()                   # US-09
+```
+
+---
 
 ### 2. Data Validation
 
@@ -276,10 +251,22 @@ The application validates all user input to ensure data integrity and a smooth u
 
 These checks prevent crashes and guide the user to provide correct input, matching the validation requirements described in the project guidelines.
 
----
+### Decision Rules (short)
+
+| Situation | Decision | Result |
+|-----------|--------------|----------|
+| Invalid menu entry | Menu loop | Message: same menu again |
+| Unknown product number / no number | Validation | “Invalid selection.” |
+| Product in stock: 0 | Validation | “This product is out of stock.” |
+| Quantity not a whole number > 0 | Validation | “Quantity must be a whole number greater than 0.” |
+| Quantity in cart > Stock | Validation | “Not enough stock for <Name>.” |
+| Subtotal < CHF 50.00 | Shipping | CHF 7.90 |
+| Subtotal ≥ CHF 50.00 | Shipping | CHF 0.00 |
+| Cart empty when clicking “View Cart” / ‘Pay’ | Validation | “Your cart is empty.” |
+| Payment canceled | Cancellation | No changes |
+| Insufficient stock at checkout | Cancellation | “Not enough stock for <Name>.” / “<Name> is no longer available.” |
 
 ---
-
 
 ### 3. File Processing
 
@@ -306,21 +293,29 @@ The application reads and writes data using files:
 		```
 		- The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
 
+---
+
 ## ⚙️ Implementation
+
+---
 
 ### Technology
 - Python 3.x
 - Environment: GitHub Codespaces
 - No external libraries
 
-### 📂 Repository Structure
+### 🗂️ Repository structure
+
 ```text
-PizzaRP/
-├── main.py             # main program logic (console application)
-├── menu.txt            # pizza menu (input data file)
-├── invoice_001.txt     # example of a generated invoice (output file)
-├── docs/               # optional screenshots or project documentation
-└── README.md           # project description and milestones
+Onlineshop/
+├── main.py          # Start, Hauptmenü, Kundenmenü, Besitzermenü (Ablaufsteuerung)
+├── storage.py       # Dateien lesen/schreiben (products.json, sales.json)
+├── products.py      # Produkte anzeigen, verwalten, Lager (US-01, 06, 07)
+├── cart.py          # Warenkorb und Preisberechnung (US-02, 03)
+├── orders.py        # Bezahlen, Rechnung, Verkaufsübersicht (US-04, 05, 08, 09)
+├── products.json    # Produkte und Lagerbestand (wird automatisch erstellt)
+├── sales.json       # abgeschlossene Bestellungen (wird automatisch erstellt)
+└── README.md
 ```
 
 ### How to Run
@@ -346,6 +341,6 @@ These libraries are part of the Python standard library, so no external installa
 
 | Name       | Contribution                                 |
 |------------|----------------------------------------------|
-| Student A  | Menu reading (file input) and displaying menu|
-| Student B  | Order logic and data validation              |
-| Student C  | Invoice generation (file output) and slides  |
+| Lucas Pasteur  | tbd  |
+| Sahel Faizi  | tbd  |
+| Nithushan Shanthanigethan  | tbd  |
