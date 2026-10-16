@@ -63,16 +63,20 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 
 ---
 
-#### US-01: View products
+## US-01: View products
 
-**As a** customer, **I want** to see all available products with their names, prices and availability, **so that** I can decide what I want to buy.
+As a customer, I want to see all products with their number, name, price and availability, so that I can decide what I want to buy.
 
-**Acceptance criteria**
+### Acceptance criteria
 
-- All products are displayed with name and price.
-- Each product can be clearly identified (e.g. by a number or its name).
-- Products that are out of stock are marked as unavailable.
-
+- When the program starts, the main menu offers "Customer", "Owner" and "Exit". "Exit" ends the program. The customer menu offers "Show products", "Add to cart", "View cart", "Pay" and "Back".
+- When the customer chooses "Show products" in the customer menu, all products are displayed, each on its own line in the format `<No>. <Name> CHF <Price>`, e.g., `1. Coffee beans CHF 12.50`. Prices are shown in CHF with exactly two decimal places and already include 8.1% VAT.
+- Each product is shown with the same number as in the owner's product list (US-06). The customer uses this number to select a product (US-02).
+- Products with a stock of 0 are marked with "OUT OF STOCK" at the end of the line and cannot be added to the cart (US-02).
+- Changes made by the owner (new product, changed price, removed product; US-06) are shown immediately. A removed product is no longer shown.
+- If there are no products, the message "No products available." is shown.
+- Viewing the products does not change the cart or the stock.
+- After the list is shown, the customer can select a product (US-02) or return to the customer menu.
 ---
 
 #### US-02: Select product and add it to the cart
@@ -114,18 +118,22 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 - After successful payment, the order is saved and the cart is emptied.
 
 ---
+## US-05: Receive invoice
 
-#### US-05: Receive invoice
+As a customer, I want to receive an invoice after my payment, so that I have proof of what I bought and paid.
 
-**As a** customer, **I want** to receive an invoice after my payment, **so that** I have proof of what I bought and paid.
+### Acceptance criteria
 
-**Acceptance criteria**
-
-- An invoice is displayed automatically after a successful payment.
-- The invoice lists all purchased products with quantity, unit price and line total.
-- The invoice shows the total amount in CHF with two decimal places.
-- The invoice contains a unique invoice number (and optionally the date).
-
+- The invoice is displayed automatically right after a successful payment (US-04).
+- If the payment is cancelled or rejected because of insufficient stock (US-04, US-08), no invoice is displayed.
+- The invoice shows a unique invoice number with four digits (e.g., `Invoice No. 0001`) and the date and time of the purchase in the format `DD.MM.YYYY HH:MM`. The first invoice gets the number 0001, each further invoice the next higher number, also after a program restart.
+- Each purchased product is shown on its own line with name, quantity, unit price and line total. The line total is calculated as unit price multiplied by quantity.
+- The invoice shows the subtotal, the shipping costs and the final total according to the pricing rules in US-03 (shipping CHF 7.90 if the subtotal is below CHF 50.00, otherwise CHF 0.00).
+- The invoice shows the note "All prices include 8.1% VAT." and the included VAT amount, calculated as `final total x 8.1 / 108.1` and rounded to two decimal places.
+- All amounts are shown in CHF with exactly two decimal places.
+- Given the cart contains 2 x Product A at CHF 12.50 and 1 x Product B at CHF 20.00, when the payment is successful, then the invoice shows the line totals CHF 25.00 and CHF 20.00, the subtotal CHF 45.00, shipping CHF 7.90 and the final total CHF 52.90.
+- The invoice always shows the prices at the time of purchase. Later price changes or removed products (US-06) do not change it.
+- After the invoice is shown, the customer can return to the main menu by pressing Enter. The cart is then empty.
 ---
 
 #### US-06: Manage products
@@ -184,19 +192,20 @@ All prices are in Swiss francs (CHF). The examples use the following menu from `
 - After a successful order, the new stock is shown immediately in the owner's stock list and saved (US-06). 
 
 ---
+## US-09: Sales overview
 
-#### US-09: Keep a sales record
+As an owner, I want to see all completed orders with their totals in the console, so that I have a clear overview of all sales.
 
-**As an** owner, **I want** each completed order to be saved as a numbered invoice file and to see all orders with their totals, **so that** I have a permanent record of all sales.
+### Acceptance criteria
 
-**Acceptance criteria**
-
-- After each successful payment, the order is saved as an invoice file with a unique, consecutive invoice number (e.g. `invoice_0001.txt`).
-- The file contains the ordered products with quantity, unit price, line total and the order total in CHF.
-- The owner can view a list of all completed orders with invoice number and total.
-- The owner can see the total revenue of all orders.
-- Cancelled or rejected payments are not saved as orders.
-
+- In the owner menu, the owner can choose "Sales overview".
+- All completed orders are listed in ascending order of invoice number, each on its own line in the format `<Invoice No.> <Date> CHF <Total>`, e.g., `0001 11.10.2026 CHF 52.90`.
+- The total of each order is its final total from the invoice (US-05), including shipping costs, in CHF with exactly two decimal places.
+- Below the list, the number of orders and the total revenue are shown, e.g., `Number of orders: 3` and `Total revenue: CHF 146.30`. The total revenue is the sum of the final totals of all orders.
+- If no orders exist yet, the message "No orders yet." is shown and the total revenue is CHF 0.00.
+- Cancelled or rejected payments (US-04, US-08) do not appear in the overview and are not counted in the total revenue.
+- The owner can open a single invoice by entering its invoice number. The invoice is shown exactly as it was displayed to the customer (US-05). If the number does not exist or the input is invalid (e.g., `abc`), the message "Invalid selection." is shown.
+- After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to a file (e.g., `sales.json`). The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
 ---
 
 
