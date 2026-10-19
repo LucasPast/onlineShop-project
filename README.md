@@ -33,48 +33,51 @@
 - Viewing the products does not change the cart or the stock.
 - After the list is shown, the customer can select a product (US-02) or return to the customer menu.
 
----
+## US-02: Select product and add it to the cart
 
-#### US-02: Select product and add it to the cart
+As a customer,I want to select a product, specify a quantity and add it to my cart, so that I can prepare my order.
 
-**As a** customer, **I want** to select a product, enter a quantity and add it to my cart, **so that** I can prepare my order.
+### Acceptance criteria
 
-**Acceptance criteria**
-
-- The customer can select an available product; an invalid selection is rejected with an appropriate message.
-- The quantity must be greater than zero; an invalid quantity is rejected.
-- If the requested quantity (including items already in the cart) is higher than the available stock, an error message is shown and the cart remains unchanged.
-- A valid product and quantity are added to the cart.
-- The customer can add further products afterwards.
-
----
-
-#### US-03: View cart and total price
-
-**As a** customer, **I want** to view my shopping cart and the total price, **so that** I can review my order before paying.
-
-**Acceptance criteria**
-
-- All products in the cart are displayed with quantity and price.
-- An empty cart is indicated to the customer.
-- The total is calculated from price × quantity of all cart items.
-- The total is displayed in CHF with two decimal places.
+- In the customer menu, the customer can choose "Add to cart", select a product with available stock from the product list by its number (US-01) and enter a quantity.
+- If the product number does not exist or is not a number (e.g., 99, abc), the message "Invalid selection." is shown. If the product is out of stock, the message "This product is out of stock." is shown. In both cases the cart remains unchanged.
+- The quantity must be a positive integer. Any other quantity input (e.g., 0, -3, abc) is rejected with the message "Quantity must be a whole number greater than 0.", and the cart remains unchanged.
+- If adding the requested quantity would make the total quantity of a product in the cart exceed its available stock, the message "Not enough stock for <Name>." is shown and the cart remains unchanged.
+- If the product and quantity are valid, the requested quantity is added to the cart. If the product is already in the cart, its quantity is increased rather than creating a duplicate entry.
+- After adding a product, the customer can continue selecting and adding further products.
 
 ---
 
-#### US-04: Pay for order
+## US-03: View cart and total price
 
-**As a** customer, **I want** to pay for the items in my cart, **so that** my order is completed.
+As a customer, I want to view and edit the contents of my shopping cart and see the total price, including shipping costs, so that I can review my order before paying.
 
-**Acceptance criteria**
+### Acceptance criteria
 
-- The customer can start the payment from the cart; an empty cart cannot be paid.
-- The total amount is shown and the customer must confirm the payment (e.g. "yes/no").
-- Before the order is completed, the stock is checked again; if a product is no longer available in the requested quantity, the payment is rejected with an error message.
-- After successful payment, the order is saved and the cart is emptied.
+- When the customer chooses "View cart", all products in the cart are displayed with their names, quantities, unit prices and line totals. Each line total is calculated as the unit price multiplied by the quantity.
+- The subtotal is calculated as the sum of all line totals. The final total is calculated as the subtotal plus any applicable shipping costs.
+- All product prices already include 8.1% VAT. VAT is not added again when calculating the subtotal or final total.
+- If the cart is not empty and the subtotal is below CHF 50.00, shipping costs CHF 7.90, including VAT. Shipping is free if the subtotal is CHF 50.00 or more.
+- If the cart is empty, the message "Your cart is empty." is shown and the subtotal, shipping costs and final total are all CHF 0.00.
+- All monetary amounts are displayed in CHF with exactly two decimal places.
+- The customer can remove a single product from the cart or empty the whole cart. The cart and the totals are updated immediately.
+- Viewing the cart does not change its contents or the available stock.
 
 ---
 
+## US-04: Pay for order
+
+As a customer, I want to confirm payment for the items in my cart, so that I can complete my order.
+
+### Acceptance criteria
+
+- The customer can initiate payment ("Pay" in the customer menu) only if the cart contains at least one product. If the cart is empty, the message "Your cart is empty." is shown and payment cannot proceed.
+- Before payment is confirmed, the subtotal, applicable shipping costs and final total are displayed according to the pricing rules defined in US-03.
+- The customer can confirm or cancel the payment. For this project, payment is considered successful when the customer confirms it.
+- If the customer cancels payment, the order is not completed, the cart remains unchanged and no stock is reduced.
+- After the customer confirms payment, the available stock is checked again for every product in the cart.
+- If any product has insufficient stock or was removed by the owner in the meantime (US-06), the entire order is rejected, the message "Not enough stock for <Name>." or "<Name> is no longer available." is shown, the cart remains unchanged and no stock is reduced.
+- If payment is confirmed and sufficient stock is available for every product, the order is completed successfully. The stock is reduced by the purchased quantities (US-08), the invoice is displayed (US-05), the order is saved (US-09) and the cart is then emptied.
 #### US-05: Receive invoice
 
 **As a** customer, **I want** to receive an invoice after my payment, so that I have proof of what I bought and paid.
