@@ -1,0 +1,11 @@
+# Python intermediate code
+_pycache_/
+*.pyc
+
+# Programm created data
+products.json
+
+
+# Editor-settings
+.vscode/
+.idea/
