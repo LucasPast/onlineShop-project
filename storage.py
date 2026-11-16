@@ -15,16 +15,39 @@ def default_data():
         ],
     }
 
+def read_file(filename):
+    if not os.path.exists(filename):
+        return None
+    try:
+        with open(filename, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except json.JSONDecodeError:
+        print(f"{filename} is damaged and could not be read.")
+        print("The Program starts without this file.")
+        return None
+
+
+def write_file(filename, content):
+    with open(filename, "w", encoding="utf-8") as file:
+        json.dump(content, file, indent=2, ensure_ascii=False)
+
 
 def save_products(data):
-    with open(PRODUCTS_FILE, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    write_file(PRODUCTS_FILE, data)
 
 
 def load_products():
-    if not os.path.exists(PRODUCTS_FILE):
+    data = read_file(PRODUCTS_FILE)
+    if data is None:
         data = default_data()
         save_products(data)
-        return data
-    with open(PRODUCTS_FILE, "r", encoding="utf-8") as f:
-        return json.load(f)
+    return data
+
+def save_sales(sales):
+    # Muss noch gemacht werden analog zu def save_products
+    pass
+
+
+def load_sales(sales):
+    # Muss noch gemacht werden
+    pass

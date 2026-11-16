@@ -25,12 +25,10 @@ def check_stock(data, cart):
     for number, quantity in cart.items():
         product = find_product(data, number)
         if product is None:
-            print("Product no longer available.")
-            return False
+            return f"Product {number} is no longer available."
         if product["stock"] < quantity:
-            print(f"Not enough stock for {product['name']}.")
-            return False
-    return True
+            return f"Not enough stock for {product['name']}."
+    return None
 
 
 def reduce_stock(data, cart):
