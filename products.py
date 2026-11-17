@@ -1,12 +1,31 @@
 from storage import save_products
 
 
+def show_products(data):
+    """Print all products (US-01)"""
+    print()
+    print("---PRODUCTS---")
+    for product in data["products"]:
+        line = f"{product["number"]}. {product["name"]} {product["price"]}"
+        if product["stock"] == 0:
+            line += " OUT OF STOCK"
+        print(line)
+
+
 def find_product(data, number):
     for product in data["products"]:
         if product["number"] == number:
             return product
     return None
 
+
+def select_product(data):
+    """Ask for product number and return product"""
+    number = int(input("Product number: "))
+    product = find_product(data, number)
+    if product is None:
+        print("Invalid selection.")
+    return product
 
 def restock_product(data, number, quantity):
     product = find_product(data, number)
