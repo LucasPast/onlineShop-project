@@ -4,6 +4,7 @@ import os
 PRODUCTS_FILE = "products.json"
 
 def default_data():
+    """Retun five sample products (US-06)."""
     return {
         "next_number": 6,
         "products": [
@@ -16,6 +17,7 @@ def default_data():
     }
 
 def read_file(filename):
+    """Return the JSON file."""
     if not os.path.exists(filename):
         return None
     try:
@@ -28,15 +30,18 @@ def read_file(filename):
 
 
 def write_file(filename, content):
+    """Write a list or dictionary to the JSON file."""
     with open(filename, "w", encoding="utf-8") as file:
         json.dump(content, file, indent=2, ensure_ascii=False)
 
 
 def save_products(data):
+    """Save all products (US-06)."""
     write_file(PRODUCTS_FILE, data)
 
 
 def load_products():
+    """Load the products, start with the sample if there is no file."""
     data = read_file(PRODUCTS_FILE)
     if data is None:
         data = default_data()
