@@ -1,5 +1,5 @@
 from storage import save_products
-from validation import to_whole_number
+from validation import to_whole_number, to_price
 from formatting import format_currency
 
 
@@ -52,6 +52,23 @@ def restock_product(data):
     print(f"New stock of {product["name"]}: {product["stock"]}")
 
 
+def read_product_values():
+    """Ask for name, price and stock.(US-6)"""
+    name = input("Name: ").strip()
+    if name == "":
+        print("Name must not be empty.")
+        return None
+    price = to_price(input("Price in CHF: "))
+    if price is None:
+        print("Price must be a number greater than 0.")
+        return None
+    stock = to_whole_number(input("Stock: "))
+    if stock is None or stock < 0:
+        print("Stock must be number greater than 0.")
+        return None
+    return name, price, stock
+
+
 def check_stock(data, cart):
     """Return a message if an item cannot be delivered."""
     # cart: {Produktnummer: Menge}, z. B. {1: 3, 4: 2}
@@ -74,14 +91,36 @@ def reduce_stock(data, cart):
 
 
 def add_product(data):
-    #Produkt hinzufügen in die bestehende Produktliste
-    #vermutlich braucht man eine seperate def für daten abfragen
-    pass
+    """Add a new product at the end of the product list (US-06)."""
+    values = read_product_values()
+    if values is None:
+        return
+    name, price, stock = values
+    number = data["next_number"]
+    data["products"].append(
+        {"number": number, "name": name, "price": price, "stock": stock}
+    )
+    data["next_number"] += 1
+    save_products(data)
+    print(f"Product {number} added.")
 
 
 def edit_product(data):
-    #Produkte innerhalb der Liste anpassen
-    pass
+    """Change name, price, and stock of an existing product (US-06)."""
+    product = select_product(data)
+    if product is None:
+        return
+    current_price = format_currency(product["price"])
+    print(f"Current: {product["name"]}, {current_price}, stock {product["stock"]}")
+    values = read_product_values()
+    if values is None:
+        return
+    name, price, stock = values
+    product["name"] = name
+    product["price"] = price
+    product["stock"] = stock
+    save_products(data)
+    print(f"Product {product["number"]} updated.")
 
 
 def remove_product(data):
