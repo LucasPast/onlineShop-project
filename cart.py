@@ -62,9 +62,10 @@ def remove_from_cart(cart):
     item = find_cart_item(cart, number)
     if item is None:
         print("Invalid selection.")
-    cart.pop(number)
-    print("{item['name']} removed from your cart.")
-    
+        return
+    cart.remove(item)
+    print(f"{item['name']} removed from your cart.")
+
 
 def calculate_totals(cart):
     """Return subtotal, shipping costs and final total of the cart."""
