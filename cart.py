@@ -1,6 +1,8 @@
 """The shopping cart and its price calculations (US-02, US-03)."""
 from products import select_product, show_products
 from validation import to_whole_number
+SHIPPING_COST = 7.90
+FREE_SHIPPING_LIMIT = 50.00
 
 
 def find_cart_item(cart, number):
@@ -52,3 +54,18 @@ def add_to_cart(data, cart):
         print(f"{quantity} x {product['name']} added to your cart.")
     else:
         print(f"Not enough stock for {product['name']}.")
+
+
+def calculate_totals(cart):
+    """Return subtotal, shipping costs and final total of the cart."""
+    subtotal = 0
+    for item in cart:
+        subtotal += item["price"] * item["quantity"]
+    # Rounding avoids tiny float errors before the comparison with 50.
+    subtotal = round(subtotal, 2)
+    if len(cart) > 0 and subtotal < FREE_SHIPPING_LIMIT:
+        shipping = SHIPPING_COST
+    else:
+        shipping = 0
+    total = round(subtotal + shipping, 2)
+    return subtotal, shipping, total
