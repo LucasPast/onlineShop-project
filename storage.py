@@ -48,11 +48,11 @@ def load_products():
         save_products(data)
     return data
 
-def save_sales(sales):
-    # Muss noch gemacht werden analog zu def save_products
-    pass
+def save_sales():
+    # TODO: Muss noch gemacht werden analog zu def save_products
+    return []
 
 
-def load_sales(sales):
-    # Muss noch gemacht werden
-    pass
+def load_sales():
+    # TODO: Muss noch gemacht werden
+    return []

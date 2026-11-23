@@ -33,9 +33,9 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
-def show_stock(data):
+def show_stock():
     # ist gleich wie show_products aber statt price ist es mit stock
-    pass
+    return []
 
 def restock_product(data):
     """Add a delivered quantity to the product stock (US-07)."""
@@ -123,6 +123,6 @@ def edit_product(data):
     print(f"Product {product["number"]} updated.")
 
 
-def remove_product(data):
-    #bestehendes Produkt von der Liste entfernen
-    pass
+def remove_product():
+    # TODO: Muss noch erstellt werden
+    return []
