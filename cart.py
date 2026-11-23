@@ -56,6 +56,16 @@ def add_to_cart(data, cart):
         print(f"Not enough stock for {product['name']}.")
 
 
+def remove_from_cart(cart):
+    """Ask for a product number and remove it from the cart."""
+    number = to_whole_number(input("Product number to remove: "))
+    item = find_cart_item(cart, number)
+    if item is None:
+        print("Invalid selection.")
+    cart.pop(number)
+    print("{item['name']} removed from your cart.")
+    
+
 def calculate_totals(cart):
     """Return subtotal, shipping costs and final total of the cart."""
     subtotal = 0
