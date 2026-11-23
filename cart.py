@@ -1,4 +1,6 @@
 """The shopping cart and its price calculations (US-02, US-03)."""
+from products import select_product, show_products
+from validation import to_whole_number
 
 
 def find_cart_item(cart, number):
@@ -29,3 +31,24 @@ def put_in_cart(cart, product, quantity):
     else:
         item["quantity"] += quantity
     return True
+
+
+def add_to_cart(data, cart):
+    """Let the customer choose a product and a quantity (US-02)."""
+    show_products(data)
+    if len(data["products"]) == 0:
+        return
+    product = select_product(data)
+    if product is None:
+        return
+    if product["stock"] == 0:
+        print("This product is out of stock.")
+        return
+    quantity = to_whole_number(input("Quantity: "))
+    if quantity is None or quantity <= 0:
+        print("Quantity must be a whole number greater than 0.")
+        return
+    if put_in_cart(cart, product, quantity):
+        print(f"{quantity} x {product['name']} added to your cart.")
+    else:
+        print(f"Not enough stock for {product['name']}.")
