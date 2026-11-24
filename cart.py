@@ -1,7 +1,9 @@
 """The shopping cart and its price calculations (US-02, US-03)."""
+
 from formatting import format_currency, format_item_line
 from products import select_product, show_products
 from validation import to_whole_number
+
 SHIPPING_COST = 7.90
 FREE_SHIPPING_LIMIT = 50.00
 
