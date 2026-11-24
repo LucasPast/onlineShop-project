@@ -1,4 +1,4 @@
-from cart import remove_from_cart, show_cart
+from cart import add_to_cart, remove_from_cart, show_cart
 from storage import load_products, load_sales, default_data
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
@@ -31,8 +31,23 @@ def cart_menu(cart):
 
 
 def customer_menu(data, sales, cart):
-    # Muss erstellt werden durch Sahel
-    print("Customer menu is not implementet yet.")
+    """Run the customer menu until "Back" or a completed payment."""
+    options = ["Show products", "Add to cart", "View cart", "Pay", "Back"]
+    while True:
+        choice = show_menu("CUSTOMER MENU", options)
+        if choice == "1":
+            show_products(data)
+        elif choice == "2":
+            add_to_cart(data, cart)
+        elif choice == "3":
+            cart_menu(cart)
+        elif choice == "4":
+            # Placeholder until US-04 (pay) is done.
+            print("Payment is not implemented yet.")
+        elif choice == "5":
+            return
+        else:
+            print("Invalid choice.")
 
 
 def products_menu(data):
