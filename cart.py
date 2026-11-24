@@ -1,4 +1,5 @@
 """The shopping cart and its price calculations (US-02, US-03)."""
+from formatting import format_currency, format_item_line
 from products import select_product, show_products
 from validation import to_whole_number
 SHIPPING_COST = 7.90
@@ -80,3 +81,22 @@ def calculate_totals(cart):
         shipping = 0
     total = round(subtotal + shipping, 2)
     return subtotal, shipping, total
+
+
+def print_totals(subtotal, shipping, total):
+    """Print subtotal, shipping costs and final total."""
+    print(f"Subtotal: {format_currency(subtotal)}")
+    print(f"Shipping: {format_currency(shipping)}")
+    print(f"Total:    {format_currency(total)}")
+
+
+def show_cart(cart):
+    """Print all items in the cart and the totals (US-03)."""
+    print()
+    print("--- YOUR CART ---")
+    if len(cart) == 0:
+        print("Your cart is empty.")
+    for item in cart:
+        print(f"{item['number']}. {format_item_line(item)}")
+    subtotal, shipping, total = calculate_totals(cart)
+    print_totals(subtotal, shipping, total)
