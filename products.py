@@ -71,22 +71,20 @@ def read_product_values():
 
 def check_stock(data, cart):
     """Return a message if an item cannot be delivered."""
-    # cart: {Produktnummer: Menge}, z. B. {1: 3, 4: 2}
-    for number, quantity in cart.items():
-        product = find_product(data, number)
+    for item in cart:
+        product = find_product(data, item["number"])
         if product is None:
-            return f"Product {number} is no longer available."
-        if product["stock"] < quantity:
+            return f"{item["name"]} is no longer available."
+        if product["stock"] < item["quantity"]:
             return f"Not enough stock for {product["name"]}."
     return None
 
 
 def reduce_stock(data, cart):
     """Reduce each stock by an ordered quantity (US-08)."""
-    # cart: {Produktnummer: Menge}, z. B. {1: 3, 4: 2}
-    for number, quantity in cart.items():
-        product = find_product(data, number)
-        product["stock"] -= quantity
+    for item in cart:
+        product = find_product(data, item["number"])
+        product["stock"] -= item["quantity"]
     save_products(data)
 
 
