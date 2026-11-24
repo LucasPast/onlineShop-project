@@ -33,9 +33,17 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
-def show_stock():
-    # ist gleich wie show_products aber statt price ist es mit stock
-    return []
+def show_stock(data):
+    """Print all products with number, name and stock (US-07)."""
+    print()
+    print("--- STOCK LEVELS ---")
+    if len(data["products"]) == 0:
+        print("No products available.")
+    for product in data["products"]:
+        line = f"{product['number']}. {product['name']} {product['stock']}"
+        if product["stock"] == 0:
+            line += " OUT OF STOCK"
+        print(line)
 
 def restock_product(data):
     """Add a delivered quantity to the product stock (US-07)."""
@@ -121,6 +129,11 @@ def edit_product(data):
     print(f"Product {product["number"]} updated.")
 
 
-def remove_product():
-    # TODO: Muss noch erstellt werden
-    return []
+def remove_product(data):
+    """Remove an existing product from the product list (US-06)."""
+    product = select_product(data)
+    if product is None:
+        return
+    data["products"].remove(product)
+    save_products(data)
+    print(f"{product['name']} removed.")
