@@ -1,5 +1,5 @@
 """Tests for the cart functions (US-02)."""
-from cart import find_cart_item, put_in_cart
+from cart import find_cart_item, put_in_cart, calculate_totals
 
 # Given: a cart with two items, product 4 first, product 1 second
 cart = [
@@ -32,5 +32,20 @@ assert new_cart[0]["quantity"] == 8
 # 8 + 2 == 10: exactly the stock is allowed
 assert put_in_cart(new_cart, coffee, 2) is True
 assert new_cart[0]["quantity"] == 10
+
+# Given: 2 x 3.50 and 2 x 12.50 (subtotal 32.00, below 50)
+small_cart = [
+    {"number": 4, "name": "Chocolate", "price": 3.50, "quantity": 2},
+    {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 2},
+]
+# Below 50: shipping 7.90 (subtotal exactly 50.00)
+limit_cart = [
+    {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 4},
+]
+# Exactly 50: free shipping
+assert calculate_totals(limit_cart) == (50.00, 0, 50.00)
+
+#Empty cart: everything 0, no shipping
+assert calculate_totals([]) == (0, 0, 0)
 
 print("All tests passed.")
