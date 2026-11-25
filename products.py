@@ -33,9 +33,17 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
-def show_stock():
-    # ist gleich wie show_products aber statt price ist es mit stock
-    return []
+def show_stock(data):
+    """Print all products with number, name and stock (US-07)."""
+    print()
+    print("--- STOCK LEVELS ---")
+    if len(data["products"]) == 0:
+        print("No products available.")
+    for product in data["products"]:
+        line = f"{product['number']}. {product['name']} {product['stock']}"
+        if product["stock"] == 0:
+            line += " OUT OF STOCK"
+        print(line)
 
 def restock_product(data):
     """Add a delivered quantity to the product stock (US-07)."""
@@ -71,22 +79,20 @@ def read_product_values():
 
 def check_stock(data, cart):
     """Return a message if an item cannot be delivered."""
-    # cart: {Produktnummer: Menge}, z. B. {1: 3, 4: 2}
-    for number, quantity in cart.items():
-        product = find_product(data, number)
+    for item in cart:
+        product = find_product(data, item["number"])
         if product is None:
-            return f"Product {number} is no longer available."
-        if product["stock"] < quantity:
+            return f"{item["name"]} is no longer available."
+        if product["stock"] < item["quantity"]:
             return f"Not enough stock for {product["name"]}."
     return None
 
 
 def reduce_stock(data, cart):
     """Reduce each stock by an ordered quantity (US-08)."""
-    # cart: {Produktnummer: Menge}, z. B. {1: 3, 4: 2}
-    for number, quantity in cart.items():
-        product = find_product(data, number)
-        product["stock"] -= quantity
+    for item in cart:
+        product = find_product(data, item["number"])
+        product["stock"] -= item["quantity"]
     save_products(data)
 
 
@@ -123,6 +129,11 @@ def edit_product(data):
     print(f"Product {product["number"]} updated.")
 
 
-def remove_product():
-    # TODO: Muss noch erstellt werden
-    return []
+def remove_product(data):
+    """Remove an existing product from the product list (US-06)."""
+    product = select_product(data)
+    if product is None:
+        return
+    data["products"].remove(product)
+    save_products(data)
+    print(f"{product['name']} removed.")
