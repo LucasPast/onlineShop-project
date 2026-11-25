@@ -3,7 +3,8 @@ from datetime import datetime
 
 from cart import calculate_totals, print_totals
 from formatting import format_invoice_number, format_item_line, format_currency
-from products import check_stock
+from products import check_stock, reduce_stock, save_products
+from storage import save_sales
 
 
 VAT_PERCENT = 8.1
@@ -80,3 +81,15 @@ def pay(data, sales, cart):
         print(problem)
         return False
     return True
+
+
+def complete_order(data, sales, cart):
+    """Reduce stock, show and save the invoice, empty the cart."""
+    reduce_stock(data,cart)
+    save_products(data)
+    invoice = create_invoice(next_invoice_number(sales), cart)
+    show_invoice(invoice)
+    sales.append(invoice)
+    save_sales(sales)
+    cart.clear()
+    input("Press Enter to continue...")
