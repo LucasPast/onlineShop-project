@@ -1,7 +1,8 @@
 """Payment and the sales overview (US-04, US-09)."""
+from datetime import datetime
 
 from cart import calculate_totals, print_totals
-from formatting import format_invoice_number
+from formatting import format_invoice_number, format_item_line, format_currency
 from products import check_stock
 
 
@@ -16,6 +17,37 @@ def next_invoice_number(sales):
     """Return the number for the next invoice."""
     #Invoices are never deleted, so the numbers continue
     return len(sales) + 1
+
+
+def create_invoice(number, cart):
+    """Return the invoice (a dictionary) for the items in the cart."""
+    subtotal, shipping, total = calculate_totals(cart)
+    return {
+        "invoice_number": number,
+        "date": datetime.now().strftime("%d.%m.%Y"),
+        "time": datetime.now().strftime("%H:%M"),
+        #Copy of the cart list, so the invoice isn't empty after deleting the cart.
+        "items": cart[:],
+        "subtotal": subtotal,
+        "shipping": shipping,
+        "total": total,
+        "vat": calculate_vat(total),
+    } 
+
+
+def show_invoice(invoice):
+    """Print an invoice. The Owner sees it like a customer (US-05)."""
+    print()
+    print("------------")
+    print(f"Invoice No. {format_invoice_number(invoice["invoice_number"])}")
+    print(f"Date: {invoice["date"]} {invoice["time"]}")
+    print("------------")
+    for item in invoice["items"]:
+        print(format_item_line(item))
+    print("------------")
+    print_totals(invoice["subtotal"], invoice["shipping"], invoice["total"])
+    print(f"Included VAT: {format_currency(invoice["vat"])}")
+    print("------------")
 
 
 def confirm_payment():
