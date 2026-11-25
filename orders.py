@@ -1,7 +1,21 @@
 """Payment and the sales overview (US-04, US-09)."""
 
 from cart import calculate_totals, print_totals
+from formatting import format_invoice_number
 from products import check_stock
+
+
+VAT_PERCENT = 8.1
+
+def calculate_vat(total):
+    """Return the VAT that is included in a total."""
+    return round(total * VAT_PERCENT / (100+ VAT_PERCENT), 2)
+
+
+def next_invoice_number(sales):
+    """Return the number for the next invoice."""
+    #Invoices are never deleted, so the numbers continue
+    return len(sales) + 1
 
 
 def confirm_payment():
