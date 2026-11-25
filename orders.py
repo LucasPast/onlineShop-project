@@ -7,10 +7,11 @@ from products import check_stock
 
 
 VAT_PERCENT = 8.1
+LINE = "----------------------------------------"
 
 def calculate_vat(total):
     """Return the VAT that is included in a total."""
-    return round(total * VAT_PERCENT / (100+ VAT_PERCENT), 2)
+    return round(total * VAT_PERCENT / (100 + VAT_PERCENT), 2)
 
 
 def next_invoice_number(sales):
@@ -22,10 +23,11 @@ def next_invoice_number(sales):
 def create_invoice(number, cart):
     """Return the invoice (a dictionary) for the items in the cart."""
     subtotal, shipping, total = calculate_totals(cart)
+    now = datetime.now()
     return {
         "invoice_number": number,
-        "date": datetime.now().strftime("%d.%m.%Y"),
-        "time": datetime.now().strftime("%H:%M"),
+        "date": now.strftime("%d.%m.%Y"),
+        "time": now.strftime("%H:%M"),
         #Copy of the cart list, so the invoice isn't empty after deleting the cart.
         "items": cart[:],
         "subtotal": subtotal,
@@ -38,16 +40,16 @@ def create_invoice(number, cart):
 def show_invoice(invoice):
     """Print an invoice. The Owner sees it like a customer (US-05)."""
     print()
-    print("------------")
+    print(LINE)
     print(f"Invoice No. {format_invoice_number(invoice["invoice_number"])}")
     print(f"Date: {invoice["date"]} {invoice["time"]}")
-    print("------------")
+    print(LINE)
     for item in invoice["items"]:
         print(format_item_line(item))
-    print("------------")
+    print(LINE)
     print_totals(invoice["subtotal"], invoice["shipping"], invoice["total"])
     print(f"Included VAT: {format_currency(invoice["vat"])}")
-    print("------------")
+    print(LINE)
 
 
 def confirm_payment():
