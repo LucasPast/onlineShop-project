@@ -2,6 +2,7 @@ import json
 import os
 
 PRODUCTS_FILE = "products.json"
+SALES_FILE = "sales.json"
 
 def default_data():
     """Retun five sample products (US-06)."""
@@ -48,11 +49,15 @@ def load_products():
         save_products(data)
     return data
 
-def save_sales():
-    # TODO: Muss noch gemacht werden analog zu def save_products
-    return []
-
 
 def load_sales():
-    # TODO: Muss noch gemacht werden
-    return []
+    """Load all completed orders; start with an empty list."""
+    sales = read_file(SALES_FILE)
+    if sales is None:
+        sales = []
+    return sales
+
+
+def save_sales(sales):
+    """Save all completed orders with their invoice data (US-09)."""
+    write_file(SALES_FILE, sales)
