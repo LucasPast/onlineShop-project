@@ -9,3 +9,8 @@ def format_item_line(item):
     price = format_currency(item["price"])
     line_total = format_currency(item["price"] * item["quantity"])
     return f"{item['name']:<20} {item['quantity']} x {price} = {line_total}"
+
+
+def format_invoice_number(number):
+    """Return an invoice number with four digits, e.g. 0001."""
+    return f"{number:04d}"
