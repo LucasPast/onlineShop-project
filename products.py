@@ -93,7 +93,6 @@ def reduce_stock(data, cart):
     for item in cart:
         product = find_product(data, item["number"])
         product["stock"] -= item["quantity"]
-    save_products(data)
 
 
 def add_product(data):
