@@ -49,7 +49,6 @@ def restock_product(data):
     """Add a delivered quantity to the product stock (US-07)."""
     product = select_product(data)
     if product is None:
-        print("Invalid selection.")
         return
     quantity = to_whole_number(input("Delivered quantity: "))
     if quantity is None or quantity <= 0:
@@ -72,7 +71,7 @@ def read_product_values():
         return None
     stock = to_whole_number(input("Stock: "))
     if stock is None or stock < 0:
-        print("Stock must be number greater than 0.")
+        print("Stock must be a number 0 oder greater.")
         return None
     return name, price, stock
 
