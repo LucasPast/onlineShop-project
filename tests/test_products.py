@@ -1,8 +1,30 @@
-from storage import load_products, load_sales, default_data
-from products import check_stock, reduce_stock, find_product, show_products, select_product, restock_product
+"""
+Products Test
+Starten:  python test_einfach.py
 
-data = load_products()
+"""
+from products import find_product, check_stock, reduce_stock
 
-show_products(data)
-select_product(data)
-restock_product(data)
+# Testdaten
+data = {
+    "products": [
+        {"number": 1, "name": "Laptop", "price": 999.0, "stock": 5},
+        {"number": 2, "name": "Maus", "price": 25.5, "stock": 0},
+    ]
+}
+
+# find_product: gibt das Produkt mit dieser Nummer zurück
+assert find_product(data, 1)["name"] == "Laptop"
+assert find_product(data, 99) is None
+
+# check_stock: None heisst "alles lieferbar", sonst eine Meldung
+cart_ok = [{"number": 1, "name": "Laptop", "quantity": 5}]
+cart_too_many = [{"number": 1, "name": "Laptop", "quantity": 6}]
+assert check_stock(data, cart_ok) is None
+assert check_stock(data, cart_too_many) == "Not enough stock for Laptop."
+
+# reduce_stock: zieht die bestellte Menge vom Lager ab
+reduce_stock(data, cart_ok)
+assert data["products"][0]["stock"] == 0
+
+print("Alle Tests bestanden")
