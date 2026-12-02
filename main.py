@@ -1,4 +1,5 @@
 from cart import add_to_cart, remove_from_cart, show_cart
+from orders import pay
 from storage import load_products, load_sales, default_data
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
@@ -42,8 +43,9 @@ def customer_menu(data, sales, cart):
         elif choice == "3":
             cart_menu(cart)
         elif choice == "4":
-            # Placeholder until US-04 (pay) is done.
-            print("Payment is not implemented yet.")
+            # After the invoice the customer is back in the main menu.
+            if pay(data, sales, cart):
+                return
         elif choice == "5":
             return
         else:
