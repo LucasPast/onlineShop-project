@@ -80,6 +80,7 @@ def pay(data, sales, cart):
     if problem is not None:
         print(problem)
         return False
+    complete_order(data, sales, cart)
     return True
 
 
