@@ -5,6 +5,7 @@ from cart import calculate_totals, print_totals
 from formatting import format_invoice_number, format_item_line, format_currency
 from products import check_stock, reduce_stock, save_products
 from storage import save_sales
+from validation import to_whole_number
 
 
 VAT_PERCENT = 8.1
@@ -93,4 +94,39 @@ def complete_order(data, sales, cart):
     sales.append(invoice)
     save_sales(sales)
     cart.clear()
+    input("Press Enter to continue...")
+
+
+def show_sales_overview(sales):
+    """Print all orders, their number and the total revenue (US-09)."""
+    print()
+    print("--- SALES OVERVIEW ---")
+    if len(sales) == 0:
+        print("No orders yet.")
+    revenue = 0
+    for invoice in sales:
+        number = format_invoice_number(invoice["invoice_number"])
+        total = format_currency(invoice["total"])
+        print(f"{number} {invoice['date']} {total}")
+        revenue += invoice["total"]
+    print(f"Number of orders: {len(sales)}")
+    print(f"Total revenue: {format_currency(revenue)}")
+
+
+def find_invoice(sales, number):
+    """Return the invoice with this number, or None if there is none."""
+    for invoice in sales:
+        if invoice["invoice_number"] == number:
+            return invoice
+    return None
+
+
+def open_invoice(sales):
+    """Ask for an invoice number and show this invoice (US-09)."""
+    number = to_whole_number(input("Invoice number: "))
+    invoice = find_invoice(sales, number)
+    if invoice is None:
+        print("Invalid selection.")
+        return
+    show_invoice(invoice)
     input("Press Enter to continue...")
