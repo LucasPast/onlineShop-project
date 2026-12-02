@@ -1,10 +1,11 @@
-from storage import save_products
+from storage import save_products, load_products
 from validation import to_whole_number, to_price
 from formatting import format_currency
 
 
-def show_products(data):
+def show_products():
     """Print all products / number. name price /(US-01)."""
+    data = load_products()
     print()
     print("--- PRODUCTS ---")
     if len(data["products"]) == 0:
@@ -33,8 +34,9 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
-def show_stock(data):
+def show_stock():
     """Print all products with number, name and stock (US-07)."""
+    data = show_products()
     print()
     print("--- STOCK LEVELS ---")
     if len(data["products"]) == 0:
@@ -45,8 +47,9 @@ def show_stock(data):
             line += " OUT OF STOCK"
         print(line)
 
-def restock_product(data):
+def restock_product():
     """Add a delivered quantity to the product stock (US-07)."""
+    data = load_products()
     product = select_product(data)
     if product is None:
         return
@@ -94,8 +97,9 @@ def reduce_stock(data, cart):
         product["stock"] -= item["quantity"]
 
 
-def add_product(data):
+def add_product():
     """Add a new product at the end of the product list (US-06)."""
+    data = load_products()
     values = read_product_values()
     if values is None:
         return
@@ -109,8 +113,9 @@ def add_product(data):
     print(f"Product {number} added.")
 
 
-def edit_product(data):
+def edit_product():
     """Change name, price, and stock of an existing product (US-06)."""
+    data = load_products()
     product = select_product(data)
     if product is None:
         return
@@ -127,8 +132,9 @@ def edit_product(data):
     print(f"Product {product["number"]} updated.")
 
 
-def remove_product(data):
+def remove_product():
     """Remove an existing product from the product list (US-06)."""
+    data = load_products()
     product = select_product(data)
     if product is None:
         return
