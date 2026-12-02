@@ -94,3 +94,19 @@ def complete_order(data, sales, cart):
     save_sales(sales)
     cart.clear()
     input("Press Enter to continue...")
+
+
+def show_sales_overview(sales):
+    """Print all orders, their number and the total revenue (US-09)."""
+    print()
+    print("--- SALES OVERVIEW ---")
+    if len(sales) == 0:
+        print("No orders yet.")
+    revenue = 0
+    for invoice in sales:
+        number = format_invoice_number(invoice["invoice_number"])
+        total = format_currency(invoice["total"])
+        print(f"{number} {invoice['date']} {total}")
+        revenue += invoice["total"]
+    print(f"Number of orders: {len(sales)}")
+    print(f"Total revenue: {format_currency(revenue)}")
