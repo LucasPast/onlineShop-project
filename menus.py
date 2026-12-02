@@ -1,6 +1,5 @@
 from cart import add_to_cart, remove_from_cart, show_cart
 from orders import open_invoice, pay, show_sales_overview
-from storage import load_products, load_sales, default_data
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
 
@@ -31,20 +30,21 @@ def cart_menu(cart):
             print("Invalid choice.")
 
 
-def customer_menu(data, sales, cart):
+def customer_menu():
     """Run the customer menu until "Back" or a completed payment."""
+    cart = []
     options = ["Show products", "Add to cart", "View cart", "Pay", "Back"]
     while True:
         choice = show_menu("CUSTOMER MENU", options)
         if choice == "1":
-            show_products(data)
+            show_products()
         elif choice == "2":
-            add_to_cart(data, cart)
+            add_to_cart(cart)
         elif choice == "3":
             cart_menu(cart)
         elif choice == "4":
             # After the invoice the customer is back in the main menu.
-            if pay(data, sales, cart):
+            if pay(cart):
                 return
         elif choice == "5":
             return
@@ -52,78 +52,75 @@ def customer_menu(data, sales, cart):
             print("Invalid choice.")
 
 
-def products_menu(data):
+def products_menu():
     """Add, edit and remove products (US-06)."""
     options = ["Add product", "Edit product", "Remove product", "Back"]
     while True:
-        show_products(data)
+        show_products()
         choice = show_menu("MANAGE PRODUCTS", options)
         if choice == "1":
-            add_product(data)
+            add_product()
         elif choice == "2":
-            edit_product(data)
+            edit_product()
         elif choice == "3":
-            remove_product(data)
+            remove_product()
         elif choice == "4":
             return
         else:
             print("Invalid choice.")
 
 
-def stock_menu(data):
+def stock_menu():
     """Show the stock list; the owner can restock products (US-07)."""
     options = ["Restock a product", "Back"]
     while True:
-        show_stock(data)
+        show_stock()
         if len(data["products"]) == 0:
             return
         choice = show_menu("STOCK OPTIONS", options)
         if choice == "1":
-            restock_product(data)
+            restock_product()
         elif choice == "2":
             return
         else:
             print ("Invalid choice.")
 
 
-def sales_menu(sales):
+def sales_menu():
     """Show the sales overview; the owner can open invoices (US-09)."""
     options = ["Open an invoice", "Back"]
     while True:
-        show_sales_overview(sales)
-        if len(sales) == 0:
+        show_sales_overview()
+        if len() == 0:
             return
         choice = show_menu("SALES OPTIONS", options)
         if choice == "1":
-            open_invoice(sales)
+            open_invoice()
         elif choice == "2":
             return
         else:
             print("Invalid choice.")
             
 
-def owner_menu(data, sales):
+def owner_menu():
     """Run the owner menu until the owner chooses Back."""
     options = ["Manage products", "Stock levels", "Sales overview", "Back"]
     while True:
         choice = show_menu("OWNER MENU", options)
         if choice == "1":
-            products_menu(data)
+            products_menu()
         elif choice == "2":
-            stock_menu(data)
+            stock_menu()
         elif choice == "3":
-            sales_menu(sales)
+            sales_menu()
         elif choice == "4":
             return
         else:
             print("Invalid choice")
 
 
-def main_menu(data, sales, cart):
+def main_menu():
     """Run the main menu until the user chooses Exit."""
-    data = load_products()
-    sales = load_sales()
-    cart = []
     options = ["Customer", "Owner", "Exit"]
     while True:
         choice = show_menu("MAIN MENU", options)
