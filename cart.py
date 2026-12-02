@@ -2,6 +2,7 @@
 
 from formatting import format_currency, format_item_line
 from products import select_product, show_products
+from storage import load_products
 from validation import to_whole_number
 
 SHIPPING_COST = 7.90
@@ -38,8 +39,9 @@ def put_in_cart(cart, product, quantity):
     return True
 
 
-def add_to_cart(data, cart):
+def add_to_cart(cart):
     """Let the customer choose a product and a quantity (US-02)."""
+    data = load_products()
     show_products(data)
     if len(data["products"]) == 0:
         return
