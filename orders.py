@@ -4,7 +4,7 @@ from datetime import datetime
 from cart import calculate_totals, print_totals
 from formatting import format_invoice_number, format_item_line, format_currency
 from products import check_stock, reduce_stock, save_products
-from storage import save_sales
+from storage import load_products, load_sales, save_products, save_sales
 from validation import to_whole_number
 
 
@@ -63,7 +63,7 @@ def confirm_payment():
     return answer == "yes"
 
 
-def pay(data, sales, cart):
+def pay(cart):
     """Handle the payment; return True if the order was completed."""
     if len(cart) == 0:
         print("Your cart is empty.")
@@ -75,18 +75,20 @@ def pay(data, sales, cart):
     if not confirm_payment():
         print("Payment cancelled.")
         return False
+    data = load_products()
     # The owner may have changed the stock since the product was put
     # in the cart, so it is checked again for every item (US-04).
     problem = check_stock(data, cart)
     if problem is not None:
         print(problem)
         return False
-    complete_order(data, sales, cart)
+    complete_order(data, cart)
     return True
 
 
-def complete_order(data, sales, cart):
+def complete_order(data, cart):
     """Reduce stock, show and save the invoice, empty the cart."""
+    sales = load_sales()
     reduce_stock(data,cart)
     save_products(data)
     invoice = create_invoice(next_invoice_number(sales), cart)
@@ -97,8 +99,9 @@ def complete_order(data, sales, cart):
     input("Press Enter to continue...")
 
 
-def show_sales_overview(sales):
+def show_sales_overview():
     """Print all orders, their number and the total revenue (US-09)."""
+    sales = load_sales()
     print()
     print("--- SALES OVERVIEW ---")
     if len(sales) == 0:
@@ -121,8 +124,9 @@ def find_invoice(sales, number):
     return None
 
 
-def open_invoice(sales):
+def open_invoice():
     """Ask for an invoice number and show this invoice (US-09)."""
+    sales = load_sales()
     number = to_whole_number(input("Invoice number: "))
     invoice = find_invoice(sales, number)
     if invoice is None:
