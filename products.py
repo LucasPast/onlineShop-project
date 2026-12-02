@@ -3,9 +3,8 @@ from validation import to_whole_number, to_price
 from formatting import format_currency
 
 
-def show_products():
+def show_products(data):
     """Print all products / number. name price /(US-01)."""
-    data = load_products()
     print()
     print("--- PRODUCTS ---")
     if len(data["products"]) == 0:
@@ -34,9 +33,8 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
-def show_stock():
+def show_stock(data):
     """Print all products with number, name and stock (US-07)."""
-    data = show_products()
     print()
     print("--- STOCK LEVELS ---")
     if len(data["products"]) == 0:
@@ -63,7 +61,7 @@ def restock_product():
 
 
 def read_product_values():
-    """Ask for name, price and stock.(US-6)"""
+    """Ask for name, price and stock.(US-06)"""
     name = input("Name: ").strip()
     if name == "":
         print("Name must not be empty.")
@@ -74,7 +72,7 @@ def read_product_values():
         return None
     stock = to_whole_number(input("Stock: "))
     if stock is None or stock < 0:
-        print("Stock must be a number 0 oder greater.")
+        print("Stock must be a number 0 or greater.")
         return None
     return name, price, stock
 

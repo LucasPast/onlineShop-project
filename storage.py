@@ -26,7 +26,7 @@ def read_file(filename):
             return json.load(file)
     except json.JSONDecodeError:
         print(f"{filename} is damaged and could not be read.")
-        print("The Program starts without this file.")
+        print("The Program starts with default data instead.")
         return None
 
 

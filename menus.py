@@ -2,6 +2,7 @@ from cart import add_to_cart, remove_from_cart, show_cart
 from orders import open_invoice, pay, show_sales_overview
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
+from storage import load_products
 
 def show_menu(title, options):
     """Print a numbered menu and return the choice of the user."""
@@ -35,7 +36,7 @@ def customer_menu():
     while True:
         choice = show_menu("CUSTOMER MENU", options)
         if choice == "1":
-            show_products()
+            show_products(load_products())
         elif choice == "2":
             add_to_cart(cart)
         elif choice == "3":
@@ -54,7 +55,7 @@ def products_menu():
     """Add, edit and remove products (US-06)."""
     options = ["Add product", "Edit product", "Remove product", "Back"]
     while True:
-        show_products()
+        show_products(load_products())
         choice = show_menu("MANAGE PRODUCTS", options)
         if choice == "1":
             add_product()
@@ -72,14 +73,14 @@ def stock_menu():
     """Show the stock list; the owner can restock products (US-07)."""
     options = ["Restock a product", "Back"]
     while True:
-        show_stock()
+        show_stock(load_products())
         choice = show_menu("STOCK OPTIONS", options)
         if choice == "1":
             restock_product()
         elif choice == "2":
             return
         else:
-            print ("Invalid choice.")
+            print("Invalid choice.")
 
 
 def sales_menu():
@@ -110,7 +111,7 @@ def owner_menu():
         elif choice == "4":
             return
         else:
-            print("Invalid choice")
+            print("Invalid choice.")
 
 
 def main_menu():

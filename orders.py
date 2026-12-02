@@ -3,7 +3,7 @@ from datetime import datetime
 
 from cart import calculate_totals, print_totals
 from formatting import format_invoice_number, format_item_line, format_currency
-from products import check_stock, reduce_stock, save_products
+from products import check_stock, reduce_stock
 from storage import load_products, load_sales, save_products, save_sales
 from validation import to_whole_number
 
