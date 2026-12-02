@@ -17,8 +17,6 @@ def cart_menu(cart):
     options = ["Remove a product", "Empty cart", "Back"]
     while True:
         show_cart(cart)
-        if len(cart) == 0:
-            return
         choice = show_menu("CART OPTIONS", options)
         if choice == "1":
             remove_from_cart(cart)
@@ -75,8 +73,6 @@ def stock_menu():
     options = ["Restock a product", "Back"]
     while True:
         show_stock()
-        if len(data["products"]) == 0:
-            return
         choice = show_menu("STOCK OPTIONS", options)
         if choice == "1":
             restock_product()
@@ -91,8 +87,6 @@ def sales_menu():
     options = ["Open an invoice", "Back"]
     while True:
         show_sales_overview()
-        if len() == 0:
-            return
         choice = show_menu("SALES OPTIONS", options)
         if choice == "1":
             open_invoice()
@@ -125,9 +119,9 @@ def main_menu():
     while True:
         choice = show_menu("MAIN MENU", options)
         if choice == "1":
-            customer_menu(data, sales, cart)
+            customer_menu()
         elif choice == "2":
-            owner_menu(data, sales)
+            owner_menu()
         elif choice == "3":
             print("Goodbye!")
             return
