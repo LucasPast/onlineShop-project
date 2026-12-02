@@ -1,5 +1,5 @@
 from cart import add_to_cart, remove_from_cart, show_cart
-from orders import pay
+from orders import open_invoice, pay, show_sales_overview
 from storage import load_products, load_sales, default_data
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
@@ -87,8 +87,20 @@ def stock_menu(data):
 
 
 def sales_menu(sales):
-    #Muss durch Sahel erstellt werden
-    print("Sales menu is not implementet yet.")
+    """Show the sales overview; the owner can open invoices (US-09)."""
+    options = ["Open an invoice", "Back"]
+    while True:
+        show_sales_overview(sales)
+        if len(sales) == 0:
+            return
+        choice = show_menu("SALES OPTIONS", options)
+        if choice == "1":
+            open_invoice(sales)
+        elif choice == "2":
+            return
+        else:
+            print("Invalid choice.")
+            
 
 def owner_menu(data, sales):
     """Run the owner menu until the owner chooses Back."""
