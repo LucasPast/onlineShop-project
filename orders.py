@@ -9,7 +9,7 @@ from validation import to_whole_number
 
 
 VAT_PERCENT = 8.1
-LINE = "----------------------------------------"
+LINE = "-" * 51  # same width as an item line on the invoice
 SALES_CSV_FILE = "sales_overview.csv"
 
 
