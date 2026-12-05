@@ -1,5 +1,5 @@
 from cart import add_to_cart, remove_from_cart, show_cart
-from orders import open_invoice, pay, show_sales_overview
+from orders import open_invoice, pay, show_sales_overview, export_sales_csv
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
 from storage import load_products
@@ -85,13 +85,15 @@ def stock_menu():
 
 def sales_menu():
     """Show the sales overview; the owner can open invoices (US-09)."""
-    options = ["Open an invoice", "Back"]
+    options = ["Open an invoice", "Export as CSV", "Back"]
     while True:
         show_sales_overview()
         choice = show_menu("SALES OPTIONS", options)
         if choice == "1":
             open_invoice()
         elif choice == "2":
+            export_sales_csv()
+        elif choice == "3":
             return
         else:
             print("Invalid choice.")

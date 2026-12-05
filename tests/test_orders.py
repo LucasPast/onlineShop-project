@@ -1,5 +1,5 @@
 """Automated tests for orders.py (invoice numbers, invoices, search)."""
-from orders import next_invoice_number, create_invoice, find_invoice
+from orders import next_invoice_number, create_invoice, find_invoice, sales_csv_lines
 
 # ---------------------------------------------------------------
 # next_invoice_number
@@ -42,5 +42,21 @@ assert find_invoice(sales, 2)["invoice_number"] == 2
 assert find_invoice(sales, 99) is None
 # Given: no sales at all, then None is returned
 assert find_invoice([], 1) is None
+
+# ---------------------------------------------------------------
+# sales_csv_lines (US-09)
+# Given: no orders
+# When: the CSV lines are created
+# Then: only the header row is expected
+assert sales_csv_lines([]) == ["Invoice;Date;Time;Subtotal;Shipping;Total"]
+
+# Given: one order
+order = {"invoice_number": 1, "date": "05.12.2026", "time": "16:33",
+         "subtotal": 25.0, "shipping": 7.9, "total": 32.9}
+# When: the CSV lines are created
+csv_lines = sales_csv_lines([order])
+# Then: a header row and one order row with two decimals are expected
+assert len(csv_lines) == 2
+assert csv_lines[1] == "0001;05.12.2026;16:33;25.00;7.90;32.90"
 
 print("All tests passed.")
