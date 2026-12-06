@@ -5,7 +5,7 @@ Starten:  python test_einfach.py
 """
 from products import find_product, check_stock, reduce_stock
 
-# Testdaten
+# Test Data
 data = {
     "products": [
         {"number": 1, "name": "Laptop", "price": 999.0, "stock": 5},
@@ -13,18 +13,18 @@ data = {
     ]
 }
 
-# find_product: gibt das Produkt mit dieser Nummer zurück
+# find_product: returns the product with this number
 assert find_product(data, 1)["name"] == "Laptop"
 assert find_product(data, 99) is None
 
-# check_stock: None heisst "alles lieferbar", sonst eine Meldung
+# check_stock: "None" means "everything is in stock"; otherwise, a message is displayed
 cart_ok = [{"number": 1, "name": "Laptop", "quantity": 5}]
 cart_too_many = [{"number": 1, "name": "Laptop", "quantity": 6}]
 assert check_stock(data, cart_ok) is None
 assert check_stock(data, cart_too_many) == "Not enough stock for Laptop."
 
-# reduce_stock: zieht die bestellte Menge vom Lager ab
+# reduce_stock: subtracts the ordered quantity from inventory
 reduce_stock(data, cart_ok)
 assert data["products"][0]["stock"] == 0
 
-print("Alle Tests bestanden")
+print("All tests passed.")
