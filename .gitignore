@@ -1,5 +1,5 @@
 # Python intermediate code
-_pycache_/
+__pycache__/
 *.pyc
 
 # Programm created data
