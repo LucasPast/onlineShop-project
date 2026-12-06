@@ -5,7 +5,8 @@ At the end the original data is restored, also if a test fails.
 """
 import os
 
-from storage import SALES_FILE, load_products, load_sales, save_products, save_sales
+from storage import SALES_FILE, load_products, load_sales
+from storage import save_products, save_sales
 
 # Keep the real data, so it can be restored at the end
 original_products = load_products()

@@ -59,8 +59,12 @@ try:
     print("A: empty cart, B: answer no, C: answer yes,")
     print("D: answer yes, but more than in stock")
     save_sales([])
-    small_cart = [{"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 2}]
-    big_cart = [{"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 99}]
+    small_cart = [
+        {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 2}
+    ]
+    big_cart = [
+        {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 99}
+    ]
 
     # A: empty cart
     print("Result:", pay([]))

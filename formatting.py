@@ -8,7 +8,7 @@ def format_currency(amount):
 
 
 def short_name(name):
-    """Return the name, shortened with "..." if it is longer than NAME_WIDTH."""
+    """Return the name, shortened with "..." if it is too long."""
     if len(name) > NAME_WIDTH:
         return name[:NAME_WIDTH - 3] + "..."
     return name
