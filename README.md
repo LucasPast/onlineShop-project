@@ -237,11 +237,11 @@ PAY
  ├─ Load products and check stock again for ALL products
  │    ├─ not enough / removed   → error message, nothing changes → back
  │    └─ everything ok
- ├─ 1. Reduce stock and save product.json                  (US-08)
+ ├─ 1. Reduce stock and save products.json                  (US-08)
  ├─ 2. Create and show invoice                             (US-05)
  ├─ 3. Save order to sales.json                            (US-09)
  ├─ 4. Empty cart
- └─ Press Enter → back to customer menu
+ └─ Press Enter → back to main menu
 ```
 
 ### Owner menu (US-06 to US-09)
@@ -393,8 +393,17 @@ Onlineshop/
 ├── storage.py           # read/write files (products.json, sales.json)
 ├── validation.py        # converts typed text into numbers (None if invalid)
 ├── formatting.py        # CHF amounts, invoice lines, invoice numbers
-├── test_*.py            # automated tests (assert)
-├── try_*.py             # manual tests (input by hand)
+├── tests/               # automated tests (assert)
+│   ├── test_cart.py
+│   ├── test_formatting.py
+│   ├── test_products.py
+│   ├── test_orders.py
+│   └── test_storage.py
+├── manual_tests/        # manual tests (input by hand)
+│   ├── try_cart.py
+│   ├── try_menus.py
+│   ├── try_orders.py
+│   └── try_storage.py
 ├── products.json        # products and stock levels (created automatically)
 ├── sales.json           # completed orders (created automatically)
 ├── sales_overview.csv   # CSV export (created on request)
