@@ -41,7 +41,7 @@ Everything runs in the console, and all data is kept after a restart.
 - Changes made by the owner (new product, changed price, removed product; US-06) are shown immediately. A removed product is no longer shown.
 - If there are no products, the message "No products available." is shown.
 - Viewing the products does not change the cart or the stock.
-- After the list is shown, the customer can select a product (US-02) or return to the customer menu.
+- After the list is shown, the customer is back in the customer menu and can add a product to the cart (US-02). "Add to cart" shows the product list again before asking for the product number.
 
 ### US-02: Select product and add it to the cart
 
@@ -49,13 +49,14 @@ Everything runs in the console, and all data is kept after a restart.
 
 #### Acceptance criteria
 
-- In the customer menu, the customer can choose "Add to cart", select a product with available stock from the product list by its number (US-01) and enter a quantity.
+- In the customer menu, the customer can choose "Add to cart". The product list is shown, then the customer selects a product with available stock by its number (US-01) and enters a quantity.
+- If there are no products, the message "No products available." is shown and nothing else is asked.
 - If the product number does not exist or is not a number (e.g., 99, abc), the message "Invalid selection." is shown. If the product is out of stock, the message "This product is out of stock." is shown. In both cases the cart remains unchanged.
 - The quantity must be a positive integer. Any other quantity input (e.g., 0, -3, abc) is rejected with the message "Quantity must be a whole number greater than 0.", and the cart remains unchanged.
 - If adding the requested quantity would make the total quantity of a product in the cart exceed its available stock, the message "Not enough stock for `<Name>`." is shown and the cart remains unchanged.
-- If the product and quantity are valid, the requested quantity is added to the cart. If the product is already in the cart, its quantity is increased rather than creating a duplicate entry.
-- After adding a product, the customer can continue selecting and adding further products.
-
+- If the product and quantity are valid, the requested quantity is added to the cart and the message `<Quantity> x <Name> added to your cart.` is shown. If the product is already in the cart, its quantity is increased rather than creating a duplicate entry.
+- The cart item keeps the name and the price from the moment it was added, so the cart can still be shown if the owner removes the product later.
+- The cart is kept when the customer chooses "Back" and returns to the main menu. After that, the customer can continue selecting and adding further products.
 ---
 
 ### US-03: View cart and total price
@@ -64,13 +65,13 @@ Everything runs in the console, and all data is kept after a restart.
 
 #### Acceptance criteria
 
-- When the customer chooses "View cart", all products in the cart are displayed with their names, quantities, unit prices and line totals. Each line total is calculated as the unit price multiplied by the quantity.
+- When the customer chooses "View cart", all products in the cart are displayed with their names, quantities, unit prices and line totals, each line starting with the product number. Each line total is calculated as the unit price multiplied by the quantity. Product names longer than 20 characters are shortened with `...`, so the columns stay aligned.
 - The subtotal is calculated as the sum of all line totals. The final total is calculated as the subtotal plus any applicable shipping costs.
 - All product prices already include 8.1% VAT. VAT is not added again when calculating the subtotal or final total.
 - If the cart is not empty and the subtotal is below CHF 50.00, shipping costs CHF 7.90, including VAT. Shipping is free if the subtotal is CHF 50.00 or more.
-- If the cart is empty, the message "Your cart is empty." is shown and the subtotal, shipping costs and final total are all CHF 0.00.
+- If the cart is empty, the message "Your cart is empty." is shown and the subtotal, shipping costs and final total are all CHF 0.00. The cart menu then closes automatically.
 - All monetary amounts are displayed in CHF with exactly two decimal places.
-- The customer can remove a single product from the cart or empty the whole cart. The cart and the totals are updated immediately.
+- Below the cart, the cart options "Remove a product", "Empty cart" and "Back" are offered. To remove a product, the customer enters its product number; an unknown number or a non-number shows "Invalid selection." and the cart stays unchanged. The cart and the totals are updated immediately.
 - Viewing the cart does not change its contents or the available stock.
 
 ---
@@ -83,9 +84,9 @@ Everything runs in the console, and all data is kept after a restart.
 
 - The customer can initiate payment ("Pay" in the customer menu) only if the cart contains at least one product. If the cart is empty, the message "Your cart is empty." is shown and payment cannot proceed.
 - Before payment is confirmed, the subtotal, applicable shipping costs and final total are displayed according to the pricing rules defined in US-03.
-- The customer can confirm or cancel the payment. For this project, payment is considered successful when the customer confirms it.
-- If the customer cancels payment, the order is not completed, the cart remains unchanged and no stock is reduced.
-- After the customer confirms payment, the available stock is checked again for every product in the cart.
+- The customer is asked "Confirm payment? (yes/no)". The answer is not case-sensitive (`YES` works too). Any other answer shows "Please answer yes or no." and the question is asked again. For this project, payment is considered successful when the customer confirms it.
+- If the customer cancels payment, the message "Payment cancelled." is shown, the order is not completed, the cart remains unchanged and no stock is reduced.
+- After the customer confirms payment, the available stock is checked again for every product in the cart, using the current data from `products.json`.
 - If any product has insufficient stock or was removed by the owner in the meantime (US-06), the entire order is rejected, the message "Not enough stock for `<Name>`." or "`<Name>` is no longer available." is shown, the cart remains unchanged and no stock is reduced.
 - If payment is confirmed and sufficient stock is available for every product, the order is completed successfully. The stock is reduced by the purchased quantities (US-08), the invoice is displayed (US-05), the order is saved (US-09) and the cart is then emptied.
 
@@ -100,13 +101,13 @@ Everything runs in the console, and all data is kept after a restart.
 - The invoice is displayed automatically right after a successful payment (US-04).
 - If the payment is cancelled or rejected because of insufficient stock (US-04, US-08), no invoice is displayed.
 - The invoice shows a unique invoice number with four digits (e.g., `Invoice No. 0001`) and the date and time of the purchase in the format `DD.MM.YYYY HH:MM`. The first invoice gets the number 0001, each further invoice the next higher number, also after a program restart.
-- Each purchased product is shown on its own line with name, quantity, unit price and line total. The line total is calculated as unit price multiplied by quantity.
+- Each purchased product is shown on its own line with name, quantity, unit price and line total. The line total is calculated as unit price multiplied by quantity. Names longer than 20 characters are shortened with `...`.
 - The invoice shows the subtotal, the shipping costs and the final total according to the pricing rules in US-03 (shipping CHF 7.90 if the subtotal is below CHF 50.00, otherwise CHF 0.00).
-- The invoice shows the note "All prices include 8.1% VAT." and the included VAT amount, calculated as `final total x 8.1 / 108.1` and rounded to two decimal places.
+- The invoice shows the included VAT amount (`Included VAT: CHF ...`), calculated as `final total x 8.1 / 108.1` and rounded to two decimal places.
 - All amounts are shown in CHF with exactly two decimal places.
 - Given the cart contains 2 x Product A at CHF 12.50 and 1 x Product B at CHF 20.00, when the payment is successful, then the invoice shows the line totals CHF 25.00 and CHF 20.00, the subtotal CHF 45.00, shipping CHF 7.90 and the final total CHF 52.90.
 - The invoice always shows the prices at the time of purchase. Later price changes or removed products (US-06) do not change it.
-- After the invoice is shown, the customer can return to the main menu by pressing Enter. The cart is then empty.
+- After the invoice is shown, the customer returns to the main menu by pressing Enter. The cart is then empty.
 
 ---
 
@@ -116,18 +117,18 @@ Everything runs in the console, and all data is kept after a restart.
 
 #### Acceptance criteria
 
-- In the owner menu, the owner can choose `Manage products`. The owner can add a product by entering a name, a price and an initial stock.
-- A new product is added at the end of the product list and gets the next number (highest number used so far + 1).
-  The numbers of existing products never change, and the number of a removed product is not used again.
+- In the owner menu, the owner can choose `Manage products`. The current product list is shown above the options `Add product`, `Edit product`, `Remove product` and `Back`.
+- The owner can add a product by entering a name, a price and an initial stock.
+- A new product is added at the end of the product list and gets the next number (highest number used so far + 1, kept in `next_number`). The numbers of existing products never change, and the number of a removed product is not used again. After a product was removed, the numbering therefore has a gap (e.g., 1–5, 7).
 - The name must not be empty; the price must be a number greater than `0`; the initial stock must be a whole number of `0` or more.
-  Otherwise, the message `Name must not be empty.`, `Price must be a number greater than 0.` or `Stock must be a whole number of 0 or more.`
-  is shown and nothing is changed.
-- The owner can change the name, price and stock of an existing product by selecting its number. The same input rules as for adding apply.
+  Otherwise, the message `Name must not be empty.`, `Price must be a number greater than 0.` or `Stock must be a number 0 or greater.`
+  is shown and nothing is changed. The price may be entered with a decimal point or a decimal comma (`12.5` or `12,50`) and is rounded to two decimal places.
+- The owner can change the name, price and stock of an existing product by selecting its number. The current values are shown first. The same input rules as for adding apply.
 - The owner can remove an existing product by selecting its number; it is no longer shown in the customer view.
 - If the selected product number does not exist or is not a number (e.g., `abc`), the message `Invalid selection.` is shown and nothing is changed.
 - Orders that were already completed (invoices, sales record) are not changed when a product is removed or its price is changed.
-- Products and stock levels are saved to a file (e.g., `products.json`) after every change and loaded when the program starts.
-  If no file exists yet, the program starts with five predefined sample products. 
+- Products and stock levels are saved to `products.json` after every change and loaded when they are needed.
+  If no usable file exists yet, the program starts with five predefined sample products (one of them with stock 0 to test "OUT OF STOCK").
 
 ---
 
@@ -140,13 +141,13 @@ Everything runs in the console, and all data is kept after a restart.
 - In the owner menu, the owner can choose `Stock levels`. The stock list shows every product on its own line in the format `<No>. <Name> <Stock>`.
   If there are no products, the message `No products available.` is shown.
 - Products with a stock of `0` are marked with `OUT OF STOCK` at the end of the line.
-- The owner can restock a product by selecting its number and entering the delivered quantity. The quantity is added to the current stock.
+- The owner can restock a product by selecting its number and entering the delivered quantity. The quantity is added to the current stock and the new stock is shown (`New stock of <Name>: <Stock>`).
 - Given the owner enters the quantity `0`, `-3` or `abc`, when a product is restocked, then the message
   `Quantity must be a whole number greater than 0.` is shown and the stock stays unchanged.
 - Given the owner selects a product number that does not exist, when a product is restocked, then the message `Invalid selection.`
   is shown and no stock is changed.
 - Given a product has a stock of `0`, when the owner restocks it with `5`,
-  then the marking `OUT OF STOCK` disappears and customers can order it again. 
+  then the marking `OUT OF STOCK` disappears and customers can order it again.
   
 ---
 
@@ -163,7 +164,7 @@ Everything runs in the console, and all data is kept after a restart.
 - Given the customer cancels the payment, when they return to the menu, then the stock of all products is unchanged and the cart is kept.
 - Given the stock of a product is lower than the ordered quantity (e.g., stock `2`, ordered `3`), when the customer confirms the payment,
   then the message `Not enough stock for <Name>.` is shown, the order is not completed and no stock is changed.
-- After a successful order, the new stock is shown immediately in the owner's stock list and saved (US-06). 
+- After a successful order, the new stock is saved to `products.json` (US-06) and is shown immediately in the owner's stock list.
 
 ---
 
@@ -173,16 +174,16 @@ Everything runs in the console, and all data is kept after a restart.
 
 #### Acceptance criteria
 
-- In the owner menu, the owner can choose "Sales overview".
+- In the owner menu, the owner can choose "Sales overview". Below the overview, the options "Open an invoice", "Export as CSV" and "Back" are offered.
 - All completed orders are listed in ascending order of invoice number, each on its own line in the format `<Invoice No.> <Date> CHF <Total>`, e.g., `0001 11.10.2026 CHF 52.90`.
 - The total of each order is its final total from the invoice (US-05), including shipping costs, in CHF with exactly two decimal places.
 - Below the list, the number of orders and the total revenue are shown, e.g., `Number of orders: 3` and `Total revenue: CHF 146.30`. The total revenue is the sum of the final totals of all orders.
 - If no orders exist yet, the message "No orders yet." is shown and the total revenue is CHF 0.00.
 - Cancelled or rejected payments (US-04, US-08) do not appear in the overview and are not counted in the total revenue.
 - The owner can open a single invoice by entering its invoice number. The invoice is shown exactly as it was displayed to the customer (US-05). If the number does not exist or the input is invalid (e.g., `abc`), the message "Invalid selection." is shown.
-- After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to a file (e.g., `sales.json`). The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
-- The owner can export the sales overview with "Export as CSV". The file `sales_overview.csv` is saved next to the program and contains a header row and one row per order (invoice number, date, time, subtotal, shipping, total), separated by semicolons. If no orders exist yet, the message "No orders to export." is shown.
-
+- The owner can export the overview as a CSV file (`sales_overview.csv`, separated by semicolons) with the header `Invoice;Date;Time;Subtotal;Shipping;Total` and one row per order, e.g., `0001;05.12.2026;16:33;25.00;7.90;32.90`. If there are no orders, the message "No orders to export." is shown and no file is written.
+- After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to `sales.json`. The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
+ 
 ---
 
 ## 🧭 Program Flow (Main Decision & Control Flow)
