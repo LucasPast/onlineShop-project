@@ -2,7 +2,7 @@
 from menus import cart_menu
 
 print("--- Test: cart_menu with two products ---")
-print("Try: abc, 99, remove a product, empty cart, back")
+print("Try: abc, 99, remove a product, empty cart")
 # Given: a cart with Coffee beans (no. 1) and Tea (no. 2)
 cart = [
     {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 2},
@@ -15,6 +15,6 @@ print("Cart after the menu:", cart)
 
 print()
 print("--- Test: cart_menu with an empty cart ---")
-print("Try: remove a product, back")
+print("Expected: 'Your cart is empty.' and the menu closes")
 # Given: an empty cart
 cart_menu([])

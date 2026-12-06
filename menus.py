@@ -1,5 +1,5 @@
 from cart import add_to_cart, remove_from_cart, show_cart
-from orders import open_invoice, pay, show_sales_overview
+from orders import open_invoice, pay, show_sales_overview, export_sales_csv
 from products import restock_product, show_products, show_stock
 from products import add_product, edit_product, remove_product
 from storage import load_products
@@ -18,6 +18,8 @@ def cart_menu(cart):
     options = ["Remove a product", "Empty cart", "Back"]
     while True:
         show_cart(cart)
+        if len(cart) == 0:
+            return
         choice = show_menu("CART OPTIONS", options)
         if choice == "1":
             remove_from_cart(cart)
@@ -29,9 +31,11 @@ def cart_menu(cart):
             print("Invalid choice.")
 
 
-def customer_menu():
-    """Run the customer menu until "Back" or a completed payment."""
-    cart = []
+def customer_menu(cart):
+    """Run the customer menu until "Back" or a completed payment.
+
+    The cart is created in main_menu, so it is kept after "Back".
+    """
     options = ["Show products", "Add to cart", "View cart", "Pay", "Back"]
     while True:
         choice = show_menu("CUSTOMER MENU", options)
@@ -85,13 +89,15 @@ def stock_menu():
 
 def sales_menu():
     """Show the sales overview; the owner can open invoices (US-09)."""
-    options = ["Open an invoice", "Back"]
+    options = ["Open an invoice", "Export as CSV", "Back"]
     while True:
         show_sales_overview()
         choice = show_menu("SALES OPTIONS", options)
         if choice == "1":
             open_invoice()
         elif choice == "2":
+            export_sales_csv()
+        elif choice == "3":
             return
         else:
             print("Invalid choice.")
@@ -117,10 +123,11 @@ def owner_menu():
 def main_menu():
     """Run the main menu until the user chooses Exit."""
     options = ["Customer", "Owner", "Exit"]
+    cart = []
     while True:
         choice = show_menu("MAIN MENU", options)
         if choice == "1":
-            customer_menu()
+            customer_menu(cart)
         elif choice == "2":
             owner_menu()
         elif choice == "3":

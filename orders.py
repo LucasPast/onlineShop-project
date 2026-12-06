@@ -9,7 +9,9 @@ from validation import to_whole_number
 
 
 VAT_PERCENT = 8.1
-LINE = "----------------------------------------"
+LINE = "-" * 51  # same width as an item line on the invoice
+SALES_CSV_FILE = "sales_overview.csv"
+
 
 def calculate_vat(total):
     """Return the VAT that is included in a total."""
@@ -18,7 +20,7 @@ def calculate_vat(total):
 
 def next_invoice_number(sales):
     """Return the number for the next invoice."""
-    #Invoices are never deleted, so the numbers continue
+    # Invoices are never deleted, so the numbers continue
     return len(sales) + 1
 
 
@@ -30,7 +32,7 @@ def create_invoice(number, cart):
         "invoice_number": number,
         "date": now.strftime("%d.%m.%Y"),
         "time": now.strftime("%H:%M"),
-        #Copy of the cart list, so the invoice isn't empty after deleting the cart.
+        # Copy of the cart list, so the invoice isn't empty after deleting the cart.
         "items": cart[:],
         "subtotal": subtotal,
         "shipping": shipping,
@@ -116,6 +118,33 @@ def show_sales_overview():
     print(f"Total revenue: {format_currency(revenue)}")
 
 
+def sales_csv_lines(sales):
+    """Return the sales overview as CSV lines, starting with a header row."""
+    lines = ["Invoice;Date;Time;Subtotal;Shipping;Total"]
+    for invoice in sales:
+        number = format_invoice_number(invoice["invoice_number"])
+        lines.append(f"{number};{invoice['date']};{invoice['time']};"
+                     f"{invoice['subtotal']:.2f};{invoice['shipping']:.2f};"
+                     f"{invoice['total']:.2f}")
+    return lines
+
+
+def export_sales_csv():
+    """Save the sales overview as a CSV file (US-09)."""
+    sales = load_sales()
+    if len(sales) == 0:
+        print("No orders to export.")
+        return
+    try:
+        with open(SALES_CSV_FILE, "w", encoding="utf-8") as outfile:
+            for line in sales_csv_lines(sales):
+                outfile.write(f"{line}\n")
+    except OSError:
+        print("The CSV file could not be saved.")
+        return
+    print(f"Sales overview exported to {SALES_CSV_FILE}.")
+    
+    
 def find_invoice(sales, number):
     """Return the invoice with this number, or None if there is none."""
     for invoice in sales:
