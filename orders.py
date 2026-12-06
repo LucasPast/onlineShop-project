@@ -45,14 +45,14 @@ def show_invoice(invoice):
     """Print an invoice. The Owner sees it like a customer (US-05)."""
     print()
     print(LINE)
-    print(f"Invoice No. {format_invoice_number(invoice["invoice_number"])}")
-    print(f"Date: {invoice["date"]} {invoice["time"]}")
+    print(f"Invoice No. {format_invoice_number(invoice['invoice_number'])}")
+    print(f"Date: {invoice['date']} {invoice['time']}")
     print(LINE)
     for item in invoice["items"]:
         print(format_item_line(item))
     print(LINE)
     print_totals(invoice["subtotal"], invoice["shipping"], invoice["total"])
-    print(f"Included VAT: {format_currency(invoice["vat"])}")
+    print(f"Included VAT: {format_currency(invoice['vat'])}")
     print(LINE)
 
 

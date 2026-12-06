@@ -11,7 +11,7 @@ def show_products(data):
         print("No products available.")
     for product in data["products"]:
         price = format_currency(product["price"])
-        line = f"{product["number"]}. {product["name"]} {price}"
+        line = f"{product['number']}. {product['name']} {price}"
         if product["stock"] == 0:
             line += " OUT OF STOCK"
         print(line)
@@ -57,7 +57,7 @@ def restock_product():
         return
     product["stock"] += quantity
     save_products(data)
-    print(f"New stock of {product["name"]}: {product["stock"]}")
+    print(f"New stock of {product['name']}: {product['stock']}")
 
 
 def read_product_values():
@@ -82,9 +82,9 @@ def check_stock(data, cart):
     for item in cart:
         product = find_product(data, item["number"])
         if product is None:
-            return f"{item["name"]} is no longer available."
+            return f"{item['name']} is no longer available."
         if product["stock"] < item["quantity"]:
-            return f"Not enough stock for {product["name"]}."
+            return f"Not enough stock for {product['name']}."
     return None
 
 
@@ -118,7 +118,7 @@ def edit_product():
     if product is None:
         return
     current_price = format_currency(product["price"])
-    print(f"Current: {product["name"]}, {current_price}, stock {product["stock"]}")
+    print(f"Current: {product['name']}, {current_price}, stock {product['stock']}")
     values = read_product_values()
     if values is None:
         return
@@ -127,7 +127,7 @@ def edit_product():
     product["price"] = price
     product["stock"] = stock
     save_products(data)
-    print(f"Product {product["number"]} updated.")
+    print(f"Product {product['number']} updated.")
 
 
 def remove_product():
