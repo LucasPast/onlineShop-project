@@ -1,12 +1,22 @@
 # onlineShop-project
 
+A console-based online shop written in Python.
+Customers browse products, fill a shopping cart, pay and receive an invoice.
+The owner manages products and stock and keeps an overview of all sales. All data is stored in JSON files.
+
 ## 📝 Analysis
 
 **Problem**
-
+A small shop wants to sell its products online, but it has no system to show the product range,
+to calculate prices and shipping costs correctly, to keep the stock up to date and to keep records of all sales.
+Done by hand, this leads to wrong stock levels, wrong totals and missing invoices.
 
 **Scenario**
-
+The program simulates a small online shop.
+A customer selects products, puts them in the cart, sees the total price including shipping and confirms the payment.
+The program then reduces the stock, shows an invoice and saves the order. 
+The owner uses the same program to add, change and remove products, to restock goods and to check all completed orders.
+Everything runs in the console, and all data is kept after a restart.
 
 
 ### 👤 User Roles
@@ -35,7 +45,7 @@
 
 ### US-02: Select product and add it to the cart
 
-As a customer,I want to select a product, specify a quantity and add it to my cart, so that I can prepare my order.
+**As a** customer, **I want** to select a product, specify a quantity and add it to my cart, so that I can prepare my order.
 
 #### Acceptance criteria
 
@@ -50,7 +60,7 @@ As a customer,I want to select a product, specify a quantity and add it to my ca
 
 ### US-03: View cart and total price
 
-As a customer, I want to view and edit the contents of my shopping cart and see the total price, including shipping costs, so that I can review my order before paying.
+**As a** customer, **I want** to view and edit the contents of my shopping cart and see the total price, including shipping costs, so that I can review my order before paying.
 
 #### Acceptance criteria
 
@@ -67,7 +77,7 @@ As a customer, I want to view and edit the contents of my shopping cart and see 
 
 ### US-04: Pay for order
 
-As a customer, I want to confirm payment for the items in my cart, so that I can complete my order.
+**As a** customer, **I want** to confirm payment for the items in my cart, so that I can complete my order.
 
 #### Acceptance criteria
 
@@ -78,6 +88,9 @@ As a customer, I want to confirm payment for the items in my cart, so that I can
 - After the customer confirms payment, the available stock is checked again for every product in the cart.
 - If any product has insufficient stock or was removed by the owner in the meantime (US-06), the entire order is rejected, the message "Not enough stock for `<Name>." or "<Name>` is no longer available." is shown, the cart remains unchanged and no stock is reduced.
 - If payment is confirmed and sufficient stock is available for every product, the order is completed successfully. The stock is reduced by the purchased quantities (US-08), the invoice is displayed (US-05), the order is saved (US-09) and the cart is then emptied.
+
+---
+
 ### US-05: Receive invoice
 
 **As a** customer, **I want** to receive an invoice after my payment, so that I have proof of what I bought and paid.
@@ -99,7 +112,7 @@ As a customer, I want to confirm payment for the items in my cart, so that I can
 
 ### US-06: Manage products
 
-**As an** owner, **I want** to add, edit the price of and remove products, **so that** the product range is always up to date.
+**As an** owner, **I want** to add, edit and remove products, **so that** the product range is always up to date.
 
 #### Acceptance criteria
 
@@ -175,17 +188,17 @@ As a customer, I want to confirm payment for the items in my cart, so that I can
 
 Every menu runs in a loop (`while True`) until "Back" or "Exit" is chosen.
 For an invalid input, a message is shown and the same menu is displayed again.
+The program does not load data at the start. Each function loads the products or sales when it needs them, so the data is always up to date.
 
 ### Main flow
 
 ```text
-START
- └─ Load products and sales from files              (storage.py)
-     └─ MAIN MENU (loop)
-         ├─ "Customer" → customer menu
-         ├─ "Owner"    → owner menu
-         ├─ "Exit"     → end program
-         └─ otherwise  → "Invalid choice." → main menu
+START (main.py)
+  └─ MAIN MENU (loop)
+      ├─ "Customer" → customer menu
+      ├─ "Owner"    → owner menu
+      ├─ "Exit"     → "Goodbye!" → end program
+      └─ otherwise  → "Invalid choice." → main menu
 ```
 
 ### Customer menu (US-01 to US-05)
@@ -193,15 +206,19 @@ START
 ```text
 CUSTOMER MENU (loop)
  ├─ "Show products" → display products                     (US-01)
- ├─ "Add to cart"   → check product number + quantity
+ ├─ "Add to cart"   → check products, check number + quantity
  │                    ├─ invalid / out of stock / not enough stock
  │                    │    → message, cart stays unchanged
  │                    └─ valid → add to cart               (US-02)
- ├─ "View cart"     → cart empty?
- │                    ├─ yes → "Your cart is empty."
- │                    └─ no  → items, subtotal, shipping, total (US-03)
- │                             → remove one product or empty the cart
+ ├─ "View cart"     → CART MENU (loop)                     (US-03)
+ |                    ├─ show items, subtotal, shipping, total
+ |                    ├─ cart empty → "Your cart is empty." → back
+ │                    ├─ "Remove a product" → by product number
+ │                    ├─ "Empty cart"
+ |                    └─ "Back"
+ │                    
  ├─ "Pay"           → see payment flow                     (US-04)
+ |                    └─ order completed → back to MAIN MENU
  ├─ "Back"          → return to main menu
  └─ otherwise       → "Invalid choice." → customer menu
 ```
@@ -212,13 +229,13 @@ CUSTOMER MENU (loop)
 PAY
  ├─ Cart empty?                  → "Your cart is empty." → back to customer menu
  ├─ Show subtotal, shipping, total
- ├─ Confirm payment?
- │    ├─ no                     → nothing changes → back to customer menu
+ ├─ Confirm payment? (yes/no, asked until answer valid)
+ │    ├─ no                     → "Payment cancelled." → back to customer menu
  │    └─ yes
- ├─ Check stock again for ALL products
+ ├─ Load products and check stock again for ALL products
  │    ├─ not enough / removed   → error message, nothing changes → back
  │    └─ everything ok
- ├─ 1. Reduce stock                                        (US-08)
+ ├─ 1. Reduce stock and save product.json                  (US-08)
  ├─ 2. Create and show invoice                             (US-05)
  ├─ 3. Save order to sales.json                            (US-09)
  ├─ 4. Empty cart
@@ -232,7 +249,10 @@ OWNER MENU (loop)
  ├─ "Manage products" → add / edit / remove                (US-06)
  │                      → save products.json after every change
  ├─ "Stock levels"    → show stock, restock a product      (US-07)
- ├─ "Sales overview"  → list, count, revenue, open invoice (US-09)
+ ├─ "Sales overview"  → list, count, revenue               (US-09)
+ |                      ├─ "Open an invoice"
+ |                      ├─ "Export as CSV"
+ |                      └─ "Back"
  ├─ "Back"            → return to main menu
  └─ otherwise         → "Invalid choice." → owner menu
 ```
@@ -240,23 +260,31 @@ OWNER MENU (loop)
 ### 🌳 Function Tree
 
 ```text
-main()
-├── load_products() / load_sales()                  # storage.py
-└── main_menu()
-    ├── customer_menu()
-    │   ├── show_products()                         # US-01
-    │   ├── add_to_cart()                           # US-02
-    │   ├── view_cart()                             # US-03
-    │   │   └── calculate_totals()                  # subtotal, shipping, total
-    │   └── pay()                                   # US-04
+main()                                              # main.py
+└── main_menu()                                     # menus.py
+    ├── customer_menu(cart)
+    │   ├── show_products(load_products())          # US-01
+    │   ├── add_to_cart(cart)                       # US-02
+    │   │   ├── select_product()
+    │   │   └── put_in_cart()
+    │   ├── cart_menu(cart)                         # US-03
+    │   │   ├── show_cart()
+    │   │   │   └── calculate_totals() / print_totals() # subtotal, shipping, total
+    │   │   └── remove_from_cart()
+    │   └── pay(cart)                                   # US-04
+    │       ├── confirm_payment()
     │       ├── check_stock()
-    │       ├── reduce_stock()                      # US-08
-    │       ├── create_invoice() / show_invoice()   # US-05
-    │       └── save_sale()                         # US-09
+    │       └── complete_order()
+    │           ├── reduce_stock() / save_products()    # US-08
+    │           ├── create_invoice() / show_invoice()   # US-05
+    │           └── save_sales()                        # US-09
     └── owner_menu()
-        ├── manage_products()                       # US-06
-        ├── show_stock() / restock_product()        # US-07
-        └── show_sales_overview()                   # US-09
+        ├── products_menu()                             # US-06
+        │   └── add_product() / edit_product() / remove_product()
+        ├── stock_menu()                                # US-07
+        │   └── show_stock() / restock_product()
+        └── sales_menu()                                # US-09
+            └── show_sales_overview() / open_invoice() / export_sales_csv()
 ```
 
 ## ✅ Project Requirements
@@ -274,7 +302,7 @@ The application interacts with the owner via the console. Owner can:
 - Add, edit and remove products
 - Change the quantity
 - See the current stock level
-- See an overview of all orders and open single invoices
+- See an overview of all orders, open single invoices and export the overview as CSV
 
 ---
 
@@ -282,7 +310,18 @@ The application interacts with the owner via the console. Owner can:
 
 The application validates all user input to ensure data integrity and a smooth user experience. Every menu runs in a loop: after an invalid input, a message is shown and the same menu is displayed again. Nothing is changed when an input is rejected.
 
-🚧 TODO: Muss noch erstellt werden
+| Input | Rule | Message when invalid |
+|-------|------|----------------------|
+| Menu choice | must be one of the numbered options | `Invalid choice.` |
+| Product number | whole number of an existing product | `Invalid selection.` |
+| Quantity (cart, restock) | whole number greater than 0 | `Quantity must be a whole number greater than 0.` |
+| Product name | must not be empty | `Name must not be empty.` |
+| Price | number greater than 0 (`.` or `,`), rounded to 2 decimals; `nan` and `inf` are rejected | `Price must be a number greater than 0.` |
+| Stock | whole number of 0 or more | `Stock must be a number 0 or greater.` |
+| Payment confirmation | `yes` or `no` (not case-sensitive) | `Please answer yes or no.` (asked again) |
+
+The conversion of typed text into numbers is done in `validation.py` (`to_whole_number`, `to_price`).
+Both return `None` for an invalid input, so a wrong entry never crashes the program.
 
 These checks prevent crashes and guide the user to provide correct input, matching the validation requirements described in the project guidelines.
 
@@ -298,18 +337,40 @@ These checks prevent crashes and guide the user to provide correct input, matchi
 | Subtotal < CHF 50.00 | Shipping | CHF 7.90 |
 | Subtotal ≥ CHF 50.00 | Shipping | CHF 0.00 |
 | Cart empty when clicking “View Cart” / ‘Pay’ | Validation | “Your cart is empty.” |
-| Payment canceled | Cancellation | No changes |
+| Payment canceled | Cancellation | “Payment cancelled.”, no changes |
 | Insufficient stock at checkout | Cancellation | “Not enough stock for <Name>.” / “<Name> is no longer available.” |
+| Unknown invoice number | Validation | “Invalid selection.” |
+| CSV export without orders | Validation | “No orders to export.” |
 
 ---
 
 ### 3. File Processing
 
-The application reads and writes data using JSON files:
+The application reads and writes data using JSON files. All files are located next to the program, no matter from which folder it is started.
 
-**Input/output file: `products.json`**: Contains all products with number, name, price and stock, plus the counter `next_number`, which holds the number the next new product will get.
-
-🚧 TODO: Muss noch erstellt werden
+**Input/output file: `products.json`**: Contains all products with number, name, price and stock, plus the counter `next_number`, which holds the number the next new product will get. It is saved after every change by the owner and after every completed order (new stock).
+ 
+```json
+{
+  "next_number": 6,
+  "products": [
+    {"number": 1, "name": "Coffee beans", "price": 12.5, "stock": 10}
+  ]
+}
+```
+**Input/output file: `sales.json`**: Contains the list of all completed orders. Each order holds the invoice number, date, time, the purchased items (name, price and quantity at the time of purchase), subtotal, shipping, total and the included VAT.
+ 
+**Output file: `sales_overview.csv`**: Created on request by the owner ("Export as CSV"). One row per order, separated by semicolons, so it can be opened in Excel.
+ 
+**Safe file handling**
+ 
+- If `products.json` is missing, the program starts with five sample products and creates the file.
+  If `sales.json` is missing, the program starts with an empty list.
+- If a file is damaged (invalid JSON or wrong structure), it is not overwritten.
+  It is renamed to `.bak` (e.g., `sales.json.bak`) and the program starts with default data.
+- Files are written to a temporary file (`.tmp`) first and then renamed.
+  So an abort while writing never leaves a half-written file.
+- If a file cannot be opened or saved, an error message is shown instead of a crash.
 
 ## ⚙️ Implementation
 
@@ -322,13 +383,19 @@ The application reads and writes data using JSON files:
 
 ```text
 Onlineshop/
-├── main.py          # start, main menu, customer menu, owner menu (control flow)
-├── storage.py       # read/write files (products.json, sales.json)
-├── products.py      # show, manage products and stock (US-01, 06, 07)
-├── cart.py          # cart and price calculation (US-02, 03)
-├── orders.py        # payment, invoice, sales overview (US-04, 05, 08, 09)
-├── products.json    # products and stock levels (created automatically)
-├── sales.json       # completed orders (created automatically)
+├── main.py              # starts the program (calls main_menu)
+├── menus.py             # all menus: main, customer, cart, owner, products, stock, sales
+├── products.py          # show, manage products and stock (US-01, 06, 07, 08)
+├── cart.py              # cart and price calculation (US-02, 03)
+├── orders.py            # payment, invoice, sales overview, CSV export (US-04, 05, 09)
+├── storage.py           # read/write files (products.json, sales.json)
+├── validation.py        # converts typed text into numbers (None if invalid)
+├── formatting.py        # CHF amounts, invoice lines, invoice numbers
+├── test_*.py            # automated tests (assert)
+├── try_*.py             # manual tests (input by hand)
+├── products.json        # products and stock levels (created automatically)
+├── sales.json           # completed orders (created automatically)
+├── sales_overview.csv   # CSV export (created on request)
 └── README.md
 ```
 
@@ -344,8 +411,10 @@ Onlineshop/
 ### Libraries Used
 
 - `json`: Reads and writes `products.json` and `sales.json`.
-- `os`: Checks whether the data files already exist (`os.path.exists`).
+- `os`: Checks whether the data files already exist (`os.path.exists`) and replaces files safely (`os.replace`).
+- `pathlib`: Finds the folder of the program (`Path(__file__).parent`), so the files are always found.
 - `datetime`: Creates the date and time shown on the invoice (DD.MM.YYYY HH:MM).
+- `math`: Rejects invalid prices such as `nan` or `inf` (`math.isfinite`).
 
 These libraries are part of the Python standard library, so no external installation is required.
 
@@ -353,5 +422,5 @@ These libraries are part of the Python standard library, so no external installa
 
 | Name       | Contribution                                 |
 |------------|----------------------------------------------|
-| Lucas Pasteur  | tbd  |
-| Sahel Faizi  | tbd  |
+| Lucas Pasteur  | US-01, US-05, US-06, US-07, US-08 |
+| Sahel Faizi  | US-02, US-03, US-04, US-09 |
