@@ -5,7 +5,7 @@ PRODUCTS_FILE = "products.json"
 SALES_FILE = "sales.json"
 
 def default_data():
-    """Retun five sample products (US-06)."""
+    """Return five sample products (US-06)."""
     return {
         "next_number": 6,
         "products": [

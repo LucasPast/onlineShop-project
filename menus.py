@@ -1,3 +1,5 @@
+"""All menus of the program: main, customer, owner and their sub-menus."""
+
 from cart import add_to_cart, remove_from_cart, show_cart
 from orders import open_invoice, pay, show_sales_overview, export_sales_csv
 from products import restock_product, show_products, show_stock

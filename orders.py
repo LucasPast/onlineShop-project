@@ -38,7 +38,7 @@ def create_invoice(number, cart):
         "shipping": shipping,
         "total": total,
         "vat": calculate_vat(total),
-    } 
+    }
 
 
 def show_invoice(invoice):
@@ -91,7 +91,7 @@ def pay(cart):
 def complete_order(data, cart):
     """Reduce stock, show and save the invoice, empty the cart."""
     sales = load_sales()
-    reduce_stock(data,cart)
+    reduce_stock(data, cart)
     save_products(data)
     invoice = create_invoice(next_invoice_number(sales), cart)
     show_invoice(invoice)

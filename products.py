@@ -1,10 +1,12 @@
+"""Product list, stock handling and product management (US-01, US-06, US-07, US-08)."""
+
 from storage import save_products, load_products
 from validation import to_whole_number, to_price
 from formatting import format_currency
 
 
 def show_products(data):
-    """Print all products / number. name price /(US-01)."""
+    """Print all products with number, name and price /(US-01)."""
     print()
     print("--- PRODUCTS ---")
     if len(data["products"]) == 0:
@@ -33,6 +35,7 @@ def select_product(data):
         print("Invalid selection.")
     return product
 
+
 def show_stock(data):
     """Print all products with number, name and stock (US-07)."""
     print()
@@ -44,6 +47,7 @@ def show_stock(data):
         if product["stock"] == 0:
             line += " OUT OF STOCK"
         print(line)
+
 
 def restock_product():
     """Add a delivered quantity to the product stock (US-07)."""
@@ -61,7 +65,7 @@ def restock_product():
 
 
 def read_product_values():
-    """Ask for name, price and stock.(US-06)"""
+    """Ask for name, price and stock (US-06)."""
     name = input("Name: ").strip()
     if name == "":
         print("Name must not be empty.")
