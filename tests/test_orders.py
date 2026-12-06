@@ -1,5 +1,6 @@
 """Automated tests for orders.py (invoice numbers, invoices, search)."""
-from orders import next_invoice_number, create_invoice, find_invoice, sales_csv_lines
+from orders import next_invoice_number, create_invoice, find_invoice
+from orders import sales_csv_lines
 
 # ---------------------------------------------------------------
 # next_invoice_number

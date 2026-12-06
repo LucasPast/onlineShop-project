@@ -86,7 +86,7 @@ Everything runs in the console, and all data is kept after a restart.
 - The customer can confirm or cancel the payment. For this project, payment is considered successful when the customer confirms it.
 - If the customer cancels payment, the order is not completed, the cart remains unchanged and no stock is reduced.
 - After the customer confirms payment, the available stock is checked again for every product in the cart.
-- If any product has insufficient stock or was removed by the owner in the meantime (US-06), the entire order is rejected, the message "Not enough stock for `<Name>." or "<Name>` is no longer available." is shown, the cart remains unchanged and no stock is reduced.
+- If any product has insufficient stock or was removed by the owner in the meantime (US-06), the entire order is rejected, the message "Not enough stock for `<Name>`." or "`<Name>` is no longer available." is shown, the cart remains unchanged and no stock is reduced.
 - If payment is confirmed and sufficient stock is available for every product, the order is completed successfully. The stock is reduced by the purchased quantities (US-08), the invoice is displayed (US-05), the order is saved (US-09) and the cart is then emptied.
 
 ---
@@ -181,6 +181,7 @@ Everything runs in the console, and all data is kept after a restart.
 - Cancelled or rejected payments (US-04, US-08) do not appear in the overview and are not counted in the total revenue.
 - The owner can open a single invoice by entering its invoice number. The invoice is shown exactly as it was displayed to the customer (US-05). If the number does not exist or the input is invalid (e.g., `abc`), the message "Invalid selection." is shown.
 - After each successful payment, the order is saved with all invoice data (products, quantities, prices, shipping, total, date) to a file (e.g., `sales.json`). The overview and the invoices therefore stay complete after a program restart and are not changed when a product is removed or its price is changed (US-06).
+- The owner can export the sales overview with "Export as CSV". The file `sales_overview.csv` is saved next to the program and contains a header row and one row per order (invoice number, date, time, subtotal, shipping, total), separated by semicolons. If no orders exist yet, the message "No orders to export." is shown.
 
 ---
 

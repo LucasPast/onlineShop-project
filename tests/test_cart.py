@@ -38,14 +38,17 @@ small_cart = [
     {"number": 4, "name": "Chocolate", "price": 3.50, "quantity": 2},
     {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 2},
 ]
-# Below 50: shipping 7.90 (subtotal exactly 50.00)
+# Then: shipping 7.90 is added
+assert calculate_totals(small_cart) == (32.00, 7.90, 39.90)
+
+# Given: 4 x 12.50 (subtotal exactly 50.00)
 limit_cart = [
     {"number": 1, "name": "Coffee beans", "price": 12.50, "quantity": 4},
 ]
-# Exactly 50: free shipping
+# Then: free shipping
 assert calculate_totals(limit_cart) == (50.00, 0, 50.00)
 
-#Empty cart: everything 0, no shipping
+# Given: an empty cart, then everything is 0 and there is no shipping
 assert calculate_totals([]) == (0, 0, 0)
 
 print("All tests passed.")

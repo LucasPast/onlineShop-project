@@ -4,13 +4,14 @@ from datetime import datetime
 from cart import calculate_totals, print_totals
 from formatting import format_invoice_number, format_item_line, format_currency
 from products import check_stock, reduce_stock
-from storage import load_products, load_sales, save_products, save_sales
+from storage import BASE_DIR, load_products, load_sales
+from storage import save_products, save_sales
 from validation import to_whole_number
 
 
 VAT_PERCENT = 8.1
 LINE = "-" * 51  # same width as an item line on the invoice
-SALES_CSV_FILE = "sales_overview.csv"
+SALES_CSV_FILE = BASE_DIR / "sales_overview.csv"
 
 
 def calculate_vat(total):
@@ -32,7 +33,8 @@ def create_invoice(number, cart):
         "invoice_number": number,
         "date": now.strftime("%d.%m.%Y"),
         "time": now.strftime("%H:%M"),
-        # Copy of the cart list, so the invoice isn't empty after deleting the cart.
+        # Copy of the cart, so the invoice keeps its items
+        # after the cart is emptied.
         "items": cart[:],
         "subtotal": subtotal,
         "shipping": shipping,
@@ -142,9 +144,9 @@ def export_sales_csv():
     except OSError:
         print("The CSV file could not be saved.")
         return
-    print(f"Sales overview exported to {SALES_CSV_FILE}.")
-    
-    
+    print(f"Sales overview exported to {SALES_CSV_FILE.name}.")
+
+
 def find_invoice(sales, number):
     """Return the invoice with this number, or None if there is none."""
     for invoice in sales:
