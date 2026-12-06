@@ -4,7 +4,11 @@ _pycache_/
 
 # Programm created data
 products.json
+products.json.bak
+products.json.tmp
 sales.json
+sales.json.bak
+sales.json.tmp
 sales_overview.csv
 
 
